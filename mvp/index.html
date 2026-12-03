@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoyalCard MVP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+<style>
+/* VOICE occasion: a confident launch page for cafés, salons and their regulars
+   IDEA the café punch card, reborn as a glossy object that lives in your phone
+   PICTURE a live 3D LoyalCard you stamp, spin and flip to its QR code
+   COLOUR night violet #1e0b4b field, brand violet #6d28d9, cream #faf9f6, coral #ff6a4d accent
+   TYPE Plus Jakarta Sans 800 display + Inter text
+   LAYOUT laptop: title row across the top, card stage full width beneath; phone: title, card, controls */
+:root{color-scheme:light dark;--bg:light-dark(#faf9f6,#120a24);--ink:light-dark(#1d1238,#efeaff);--mut:light-dark(#5d5378,#b3a9d1);--sur:light-dark(#ffffff,#1b1233);--line:light-dark(#e6e0f2,#2d2350);--acc:light-dark(#6d28d9,#c4b5fd);--night:#1e0b4b;--vi:#6d28d9;--li:#c4b5fd;--cr:#faf9f6;--co:#ff6a4d;--dk:#2b0a00}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.2vw,46px)}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(56px,7vw,104px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.night{background:var(--night);color:var(--cr)}
+.lead{font-size:17px;color:var(--mut);max-width:56ch;margin-top:14px}
+.night .lead{color:#d2c8f3}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:600 16px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;background:var(--co);color:var(--dk);white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.vi{background:var(--vi);color:#fff}
+.btn.sm{min-height:44px;padding:0 18px;font-size:15px}
+.btn svg{width:20px;height:20px}
+.btn:focus-visible,a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--li);outline-offset:3px}
+.nav{position:sticky;top:0;z-index:20;background:rgba(30,11,75,.9);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);color:var(--cr);padding-inline:max(5vw,16px)}
+.nav .in{display:flex;align-items:center;gap:24px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font:800 19px 'Plus Jakarta Sans',system-ui,sans-serif;text-decoration:none;letter-spacing:-.01em}
+.logo svg{width:30px;height:30px;flex:none}
+.links{display:flex;gap:24px;margin-left:auto}
+.links a{text-decoration:none;font-size:15px;color:#d9d0f7;padding:10px 0}
+.links a:hover{color:#fff}
+.hero{padding-top:clamp(28px,5vw,64px);padding-bottom:clamp(32px,4vw,56px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr)}
+.hgrid h1{order:1}
+.stage{order:2}
+.ctl{order:3}
+.hint{order:4}
+.intro{order:5;margin-top:32px}
+.hero h1{font-size:clamp(34px,5vw,60px)}
+.ln{display:block}
+.wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.wd>span{display:inline-block}
+.sub{font-size:17px;color:#d6ccf5;max-width:46ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.stage{position:relative;height:clamp(240px,62vw,500px);height:clamp(240px,62vw,min(500px,calc(100svh - 370px)));margin-top:clamp(8px,2vw,24px)}
+.stage::before{content:'';position:absolute;inset:0;background:radial-gradient(42% 48% at 50% 48%,rgba(139,92,246,.55),transparent 70%),radial-gradient(30% 24% at 60% 72%,rgba(255,106,77,.3),transparent 70%);pointer-events:none}
+.stage canvas.gl{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:grab;touch-action:pan-y}
+.flat{position:absolute;inset:0;display:grid;place-items:center;perspective:900px}
+.flat canvas{width:min(80%,520px);height:auto;border-radius:5%/8%;box-shadow:0 24px 48px -18px rgba(0,0,0,.6)}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 12px}
+.meter{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 18px;border-radius:999px;background:rgba(250,249,246,.1);font-size:15px;color:#e6defc;white-space:nowrap}
+.meter b{display:inline-block;font:800 20px 'Plus Jakarta Sans',system-ui,sans-serif;color:#fff}
+.track{width:72px;height:6px;border-radius:3px;background:rgba(250,249,246,.2);overflow:hidden}
+.track i{display:block;height:100%;background:var(--co);transform-origin:left;transform:scaleX(.714)}
+#stampBtn.done{background:var(--cr);color:var(--night)}
+.hint{text-align:center;font-size:13px;color:#b9acdf;margin-top:14px}
+.steps{position:relative;list-style:none;padding:0;margin:44px 0 0;display:grid;gap:32px}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;align-items:start}
+.bdg{position:relative;z-index:1;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:var(--sur);box-shadow:inset 0 0 0 2px var(--line);color:var(--acc);transition:background .35s,color .35s,box-shadow .35s}
+.step.on .bdg{background:var(--co);color:var(--dk);box-shadow:none}
+.step h3{font-size:22px;margin:4px 0 8px}
+.step p{color:var(--mut);max-width:40ch}
+#rail{position:absolute;border-radius:2px;background:var(--line);overflow:hidden}
+#fill{position:absolute;inset:0;background:var(--co);transform-origin:0 0}
+.biz .in{display:grid;gap:48px;align-items:center}
+.feat{list-style:none;padding:0;margin:30px 0;display:grid;gap:18px}
+.feat li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.feat svg{width:44px;height:44px;padding:10px;border-radius:14px;background:rgba(250,249,246,.1);color:var(--co)}
+.feat b{display:block;font-weight:600;color:#fff}
+.feat span{color:#d2c8f3;font-size:15px}
+.ph{width:264px;height:540px;margin-inline:auto;border-radius:42px;padding:10px;background:#0d0620;box-shadow:inset 0 0 0 1.5px #3b2a6b}
+.scr{position:relative;height:100%;border-radius:32px;overflow:hidden;background:#faf9f6;color:#1d1238}
+.sbar{display:flex;justify-content:space-between;padding:14px 24px 0;font:600 12px Inter,system-ui,sans-serif}
+.shd{padding:14px 18px 10px}
+.shd b{display:block;font:800 20px 'Plus Jakarta Sans',system-ui,sans-serif}
+.shd span{font-size:13px;color:#5d5378}
+.vf{--cc:#faf9f6;position:relative;margin:6px 18px;aspect-ratio:1;border-radius:22px;background:#1e0b4b;display:grid;place-items:center;overflow:hidden}
+.vf svg{width:56%;height:auto;border-radius:8px;background:#faf9f6;padding:6px}
+.cn{position:absolute;width:30px;height:30px;border:3px solid var(--cc)}
+.cn.a{top:14px;left:14px;border-width:3px 0 0 3px;border-radius:10px 0 0 0}
+.cn.b{top:14px;right:14px;border-width:3px 3px 0 0;border-radius:0 10px 0 0}
+.cn.c{bottom:14px;left:14px;border-width:0 0 3px 3px;border-radius:0 0 0 10px}
+.cn.d{bottom:14px;right:14px;border-width:0 3px 3px 0;border-radius:0 0 10px 0}
+.beam{position:absolute;left:12%;right:12%;top:8%;height:3px;border-radius:2px;background:var(--co);box-shadow:0 0 14px 2px rgba(255,106,77,.7)}
+.sheet{position:absolute;left:0;right:0;bottom:0;padding:18px 16px 26px;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -10px 30px rgba(30,11,75,.18);transform:translateY(110%)}
+.sheet p{font:700 15px Inter,system-ui,sans-serif;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{position:relative;padding:9px 14px;border-radius:999px;background:#efeaff;font:600 14px Inter,system-ui,sans-serif;color:#3b1d80}
+.tap{position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:rgba(255,106,77,.4);box-shadow:0 0 0 2px var(--co);opacity:0}
+.tip{text-align:center;font-size:13px;color:#5d5378;margin:10px 0 14px}
+.feed{list-style:none;margin:0 18px;padding:0;display:grid;gap:8px}
+.feed li{display:flex;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:12px;background:#efeaff;font-size:12px;color:#3b1d80}
+.feed li b{font-weight:600}
+.feed li span{white-space:nowrap;color:#5d5378}
+.ok{position:absolute;inset:64px 0 0;background:#faf9f6;display:grid;place-content:center;justify-items:center;text-align:center;padding:16px}
+.ck{width:76px;height:76px;border-radius:50%;background:var(--co);display:grid;place-items:center;margin-bottom:16px}
+.ok b{font:800 30px 'Plus Jakarta Sans',system-ui,sans-serif}
+.ok span{color:#5d5378;font-size:14px}
+.okm{width:170px;height:8px;border-radius:4px;background:#e6e0f2;margin:18px 0 8px;overflow:hidden}
+.okm i{display:block;height:100%;background:var(--vi);transform-origin:left;transform:scaleX(.714)}
+.ok small{font-size:13px;color:#5d5378}
+.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.rnav{display:flex;gap:10px}
+.rnav button{width:48px;height:48px;border-radius:50%;border:0;background:var(--sur);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);cursor:pointer;display:grid;place-items:center}
+.rx{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,16px);padding:8px max(5vw,16px) 12px;margin-top:32px;scrollbar-width:none}
+.rx::-webkit-scrollbar{display:none}
+.ex{flex:0 0 min(340px,82%);scroll-snap-align:start;border-radius:26px;padding:24px;color:#fff;display:flex;flex-direction:column;gap:12px;min-height:270px}
+.ex.k0{background:var(--vi)}
+.ex.k1{background:var(--night)}
+.ex.k2{background:var(--co);color:var(--dk)}
+.ex .tp{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.ex .tp b{font:800 23px 'Plus Jakarta Sans',system-ui,sans-serif}
+.ex em{font-style:normal;font-size:13px;opacity:.85;white-space:nowrap}
+.ex p{opacity:.92}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.dots i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px currentColor;opacity:.55}
+.dots i.on{background:currentColor;box-shadow:none;opacity:1}
+.ex small{font-weight:600;font-size:14px}
+.tog{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:26px;font-weight:600}
+.sw{position:relative;width:58px;height:32px;border-radius:16px;border:0;padding:0;background:var(--line);cursor:pointer;transition:background .3s}
+.sw[aria-checked=true]{background:var(--vi)}
+.sw i{position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.save{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--co);color:var(--dk)}
+.plans{display:grid;gap:16px;margin-top:30px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.pl{background:var(--sur);border-radius:26px;padding:26px;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:14px}
+.pl.pop{background:var(--vi);color:#fff;box-shadow:none}
+.pl .bd{align-self:flex-start;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--vi) 14%,transparent);color:var(--acc)}
+.pl.pop .bd{background:var(--co);color:var(--dk)}
+.pl h3{font-size:24px}
+.pl .d{color:var(--mut);font-size:15px}
+.pl.pop .d,.pl.pop .yr,.pl.pop .pr span{color:#e3d9ff}
+.pr{display:flex;align-items:baseline;gap:4px;white-space:nowrap}
+.pr b{font:800 46px 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.02em}
+.pr span{color:var(--mut)}
+.yr{font-size:13px;color:var(--mut);min-height:1.5em;margin-top:-10px}
+.pl ul{list-style:none;padding:0;margin:0;display:grid;gap:9px;font-size:15px}
+.pl li{display:flex;gap:10px}
+.pl li::before{content:'✓';font-weight:700;color:var(--co)}
+.pl .btn{margin-top:auto;width:100%}
+.faq .in{display:grid;gap:32px}
+.qa{border-top:1px solid var(--line)}
+.qa:last-child{border-bottom:1px solid var(--line)}
+.qa button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:64px;padding:16px 0;font:600 18px Inter,system-ui,sans-serif;cursor:pointer}
+.qa button svg{flex:none;width:22px;height:22px;color:var(--acc);transition:transform .3s}
+.qa button[aria-expanded=true] svg{transform:rotate(45deg)}
+.ans{overflow:hidden}
+.ans p{padding-bottom:20px;color:var(--mut);max-width:62ch}
+.end .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px}
+footer{background:#150734;color:#cfc4f2;font-size:14px;padding:32px max(5vw,16px) calc(32px + env(safe-area-inset-bottom,0px))}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 32px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
+footer a{text-decoration:none;padding:8px 0}
+footer a:hover{color:#fff}
+#toast{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));margin-inline:auto;width:max-content;max-width:calc(100% - 32px);z-index:50;display:flex;align-items:center;gap:12px;padding:12px 20px 12px 12px;border-radius:20px;background:#fff;color:#1d1238;box-shadow:0 12px 30px rgba(30,11,75,.35)}
+#toast .gi{flex:none;width:42px;height:42px;border-radius:13px;background:var(--co);display:grid;place-items:center;color:var(--dk)}
+#toast b{display:block}
+#toast span{font-size:14px;color:#5d5378}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.step{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:860px){.biz .in{grid-template-columns:minmax(0,1fr) auto}.faq .in{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+@media(min-width:900px){.hgrid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:56px}.hgrid h1{grid-column:1;grid-row:1;align-self:end}.intro{grid-column:2;grid-row:1;align-self:end;margin-top:0}.stage,.ctl,.hint{grid-column:1/-1}}
+@media(max-width:600px){.ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.meter{grid-column:1/-1;justify-content:center}.ctl .btn{padding:0 12px}}
+@media(max-width:420px){.ctl .btn svg{display:none}}
+@media(max-width:700px){.links{display:none}.nav .btn{margin-left:auto}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Principale"><div class="in">
+  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="4" fill="#c4b5fd"/><rect x="17" y="5" width="13" height="7" rx="3.5" fill="#faf9f6"/><rect x="2" y="17" width="13" height="13" rx="4" fill="#faf9f6"/><rect x="17" y="17" width="13" height="13" rx="4" fill="#ff6a4d"/></svg>LoyalCard</a>
+  <div class="links"><a href="#how">Come funziona</a><a href="#biz">Per le attività</a><a href="#prezzi">Prezzi</a><a href="#faq">FAQ</a></div>
+  <a class="btn sm" href="https://loyalcard.net/admin">Area negozi</a>
+</div></nav>
+
+<header class="night band hero" id="top"><div class="in hgrid">
+    <h1><span class="ln">La tua carta fedeltà,</span> <span class="ln">sempre con te</span></h1>
+    <div class="intro">
+      <p class="sub">La tua carta fedeltà gratuita, sempre sul telefono. Accumula timbri, guadagna premi. Senza carta fisica, senza scaricare app.</p>
+      <div class="ctas"><a class="btn" href="https://loyalcard.net/select-tenant">Scopri i partner</a><a class="btn ghost" href="#how">Come funziona</a></div>
+    </div>
+  <div class="stage" id="stage"><div class="flat" id="flat"></div></div>
+  <div class="ctl">
+    <div class="meter" aria-live="polite"><span><b id="cnt">5</b> / 7 caffè</span><span class="track"><i id="bar"></i></span></div>
+    <button class="btn ghost" id="flipBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M21 14v.01M14 21h7v-4"/></svg><span>Mostra QR</span></button>
+    <button class="btn" id="stampBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Timbra +1</span></button>
+  </div>
+  <p class="hint">Demo interattiva con dati d'esempio. Trascina la carta per ruotarla.</p>
+</div></header>
+
+<section class="band" id="how"><div class="in">
+  <h2 class="rv">Come funziona</h2>
+  <p class="lead rv">Nessun login e nessuna app da scaricare. Il cliente mostra il QR, lo staff timbra, il premio arriva da solo.</p>
+  <ol class="steps" id="steps"><span id="rail" aria-hidden="true"><span id="fill"></span></span></ol>
+</div></section>
+
+<section class="night band biz" id="biz"><div class="in">
+  <div class="rv">
+    <h2>Hai un'attività?</h2>
+    <p class="lead">Crea il tuo programma fedeltà in due minuti, senza costi di attivazione.</p>
+    <ul class="feat" id="feat"></ul>
+    <div class="ctas"><a class="btn" href="https://loyalcard.net/register">Registra la tua attività</a><a class="btn ghost" href="#prezzi">Vedi i prezzi</a></div>
+  </div>
+  <div class="ph rv" aria-label="Animazione: lo staff scansiona la carta e aggiunge un timbro"><div class="scr" id="scan">
+    <div class="sbar"><span>9:41</span><span>5G</span></div>
+    <div class="shd"><b>Scanner</b><span>Café Central · cassa 1</span></div>
+    <div class="vf"><span id="miniqr"></span><i class="cn a"></i><i class="cn b"></i><i class="cn c"></i><i class="cn d"></i><span class="beam"></span></div>
+    <p class="tip">Inquadra il QR del cliente</p>
+    <ul class="feed"><li><b>Marco · Espresso</b><span>2 min fa</span></li><li><b>Sara · Cornetto</b><span>6 min fa</span></li><li><b>Luca · Premio riscattato</b><span>11 min fa</span></li></ul>
+    <div class="sheet"><p>Cosa ha preso il cliente?</p><div class="chips"><span>Espresso</span><span class="pick">Cappuccino<i class="tap"></i></span><span>Cornetto</span><span>Spremuta</span></div></div>
+    <div class="ok"><div class="ck"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2b0a00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b>+1 timbro</b><span>Giulia · Café Central</span><div class="okm"><i></i></div><small><b class="okn" style="font:inherit">5</b> di 7 caffè</small></div>
+  </div></div>
+</div></section>
+
+<section class="band" id="esempi" style="padding-inline:0">
+  <div class="in rhead rv" style="padding-inline:max(5vw,16px);box-sizing:content-box">
+    <div><h2>Programmi fedeltà reali</h2><p class="lead">Alcuni esempi di come i locali usano LoyalCard.</p></div>
+    <div class="rnav"><button id="prev" type="button" aria-label="Precedente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next" type="button" aria-label="Successivo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </div>
+  <div class="rx" id="rx" tabindex="0" aria-label="Esempi di programmi fedeltà"></div>
+</section>
+
+<section class="band" id="prezzi" style="padding-top:0"><div class="in">
+  <h2 class="rv">Prezzi</h2>
+  <p class="lead rv">Dal piano gratuito per iniziare alle soluzioni enterprise per grandi aziende. Per i clienti LoyalCard è sempre gratis.</p>
+  <div class="tog rv"><span>Mensile</span><button class="sw" id="sw" type="button" role="switch" aria-checked="false" aria-label="Fatturazione annuale"><i></i></button><span>Annuale</span><span class="save">−20%</span></div>
+  <div class="plans" id="plans"></div>
+</div></section>
+
+<section class="band faq" id="faq" style="padding-top:0"><div class="in">
+  <div class="rv"><h2>Domande frequenti</h2><p class="lead">Non trovi la risposta? Scrivici dalla pagina contatti di loyalcard.net.</p></div>
+  <div class="rv" id="qas"></div>
+</div></section>
+
+<section class="night band end"><div class="in">
+  <div><h2>Pronto a iniziare?</h2><p class="lead">Il piano Starter è gratuito: 1 sede, 50 clienti attivi al mese, 1 regola fedeltà.</p></div>
+  <div class="ctas"><a class="btn" href="https://loyalcard.net/register">Inizia gratis</a><a class="btn ghost" href="https://loyalcard.net/contact">Contattaci</a></div>
+</div></section>
+
+<footer><div class="in">
+  <span>© 2026 LoyalCard · Anteprima MVP con three.js, GSAP e Motion</span>
+  <nav aria-label="Link legali"><a href="https://loyalcard.net/pricing">Prezzi</a><a href="https://loyalcard.net/contact">Contatti</a><a href="https://loyalcard.net/privacy">Privacy</a><a href="https://loyalcard.net/terms">Termini</a><a href="https://loyalcard.net/cookie-policy">Cookie</a></nav>
+</div></footer>
+
+<div id="toast" role="status" hidden><span class="gi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8S10.5 3.5 8 4.2 7.5 8 12 8zM12 8s1.5-4.5 4-3.8S16.5 8 12 8z"/></svg></span><span><b></b><span></span></span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@14.13.0/dist/motion.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const G=window.gsap,ST=window.ScrollTrigger;
+const M=window.Motion||{animate:(a,b,o)=>{if(typeof a==='number'&&o&&o.onUpdate)o.onUpdate(b);return Promise.resolve()},press(){},inView(){},stagger:()=>0};
+if(G&&ST)G.registerPlugin(ST);
+const sp=o=>RM?{duration:0}:o;
+const done=(a,f)=>Promise.resolve(a&&a.finished?a.finished:a).then(f);
+const ico=d=>`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+
+const STEPS=[
+ {t:'Scegli il tuo locale',d:'Trova il bar, il ristorante o il salone che frequenti tra i partner LoyalCard.',i:'<path d="M4 10l1.5-5h13L20 10"/><path d="M4 10a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5 12v8h14v-8M10 20v-5h4v5"/>'},
+ {t:'Fai timbrare la carta',d:'Alla cassa mostri il QR code dal telefono e ricevi un timbro a ogni acquisto.',i:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M9.5 7h2v2h-2zM12.5 7h2v2h-2zM9.5 10h2v2h-2zM13 11.5V13h1.5M11 18h2"/>'},
+ {t:'Ritira il premio',d:'Quando la carta è piena mostri la schermata alla cassa e il premio è tuo.',i:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8S10.5 3.5 8 4.2 7.5 8 12 8zM12 8s1.5-4.5 4-3.8S16.5 8 12 8z"/>'}];
+const FEAT=[
+ {t:'Scanner QR integrato',d:'Lo staff scansiona la carta del cliente da telefono o tablet, senza hardware dedicato.',i:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/>'},
+ {t:'Regole per prodotto o categoria',d:'Per esempio: compra 5 espressi, il 6° è gratis. Il carrello gestisce più prodotti insieme.',i:'<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/>'},
+ {t:'Aggiornamenti in tempo reale',d:'Timbri e premi si aggiornano subito sul telefono del cliente e nel pannello del negozio.',i:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'}];
+const EX=[
+ {n:'Café Central',k:'Caffetteria',r:'6 caffè, il 7° è gratis',d:6,t:7},
+ {n:'Bistro Verde',k:'Ristorante',r:'5 piatti principali, poi dessert gratis o 20% di sconto',d:5,t:5},
+ {n:'Style Salon',k:'Parrucchiere',r:'4 tagli, poi lavaggio gratis o 30% sul taglio',d:3,t:4}];
+const PLANS=[
+ {n:'Starter',b:'Gratis',d:'Perfetto per iniziare',m:0,y:0,f:['1 sede','50 clienti attivi/mese','1 regola fedeltà','Branding LoyalCard'],c:'Inizia gratis',u:'register'},
+ {n:'Business',b:'Più popolare',d:'Per piccole e medie imprese',m:30,y:288,pop:1,f:['2 sedi','100 clienti attivi/mese','Regole fedeltà illimitate','Gestione prodotti','Analytics + export Excel','White-label (logo proprio)'],c:'Scegli Business',u:'register'},
+ {n:'Professional',b:'Avanzato',d:'Per catene e franchising',m:60,y:576,f:['3 sedi','250 clienti attivi/mese','Tutto in Business','Premi multi-livello','Analytics avanzate','Supporto prioritario'],c:'Scegli Professional',u:'register'},
+ {n:'Enterprise',b:'Premium',d:'Per grandi aziende',m:149,y:1430,f:['Sedi illimitate','Clienti illimitati','Account staff illimitati','Tutto in Professional','Integrazioni personalizzate','SLA 99,9%'],c:'Contattaci',u:'contact'}];
+const FAQ=[
+ ["Cos'è una carta fedeltà digitale?","Sostituisce quella fisica tradizionale: i clienti accumulano timbri o punti a ogni acquisto e guadagnano premi. Con LoyalCard la carta è gratuita, sempre sul telefono e non richiede di scaricare un'app."],
+ ['Costa qualcosa?','Per i clienti LoyalCard è completamente gratuito. Le attività possono iniziare con un piano gratuito generoso.'],
+ ["Devo scaricare un'app?",'No. LoyalCard funziona direttamente dal browser: nessuna app da installare, nessuno spazio occupato.'],
+ ['Come ottengo la mia carta fedeltà?','Visita il negozio e chiedi di scansionare il tuo codice QR. La carta viene creata automaticamente.'],
+ ['I miei dati sono sicuri?','Sì. LoyalCard è conforme al GDPR e non vende mai i tuoi dati. Le informazioni sono criptate.'],
+ ['Come funzionano i premi?',"Ogni acquisto ti fa guadagnare timbri. Quando raggiungi l'obiettivo sblocchi il premio e lo riscatti alla cassa."]];
+
+/* ---------- render lists ---------- */
+$('#steps').insertAdjacentHTML('beforeend',STEPS.map(s=>`<li class="step rv"><span class="bdg">${ico(s.i)}</span><div><h3>${s.t}</h3><p>${s.d}</p></div></li>`).join(''));
+$('#feat').innerHTML=FEAT.map(f=>`<li>${ico(f.i)}<div><b>${f.t}</b><span>${f.d}</span></div></li>`).join('');
+$('#rx').innerHTML=EX.map((e,i)=>`<article class="ex k${i}"><div class="tp"><b>${e.n}</b><em>${e.k}</em></div><p>${e.r}</p><div class="dots">${Array.from({length:e.t},(_,k)=>`<i class="${k<e.d?'on':''}"></i>`).join('')}</div><small>${e.d>=e.t?'Premio pronto da ritirare':(e.t-e.d===1?'Manca 1 timbro al premio':`Mancano ${e.t-e.d} timbri al premio`)}</small></article>`).join('');
+$('#plans').innerHTML=PLANS.map(p=>{const my=Math.round(p.y/12);return `<article class="pl rv${p.pop?' pop':''}"><span class="bd">${p.b}</span><div><h3>${p.n}</h3><p class="d">${p.d}</p></div><div class="pr"><b>€<span class="amt" data-m="${p.m}" data-y="${my}" style="font:inherit;color:inherit">${p.m}</span></b>${p.m?'<span>/mese</span>':''}</div><p class="yr" data-t="${p.y?`€${p.y.toLocaleString('it-IT')} fatturati annualmente`:''}">&nbsp;</p><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${p.pop?'':' vi'}" href="https://loyalcard.net/${p.u}">${p.c}</a></article>`}).join('');
+$('#qas').innerHTML=FAQ.map(([q,a],i)=>`<div class="qa"><button type="button" id="q${i}" aria-expanded="${i===0}" aria-controls="a${i}"><span>${q}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="ans" id="a${i}" role="region" aria-labelledby="q${i}"${i===0?'':' hidden style="height:0"'}><p>${a}</p></div></div>`).join('');
+
+/* ---------- QR pattern (decorative sample) ---------- */
+let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+const QN=25,QB=Array.from({length:QN*QN},()=>rnd()>.5);
+const fin=(x,y)=>(x<8&&y<8)||(x>QN-9&&y<8)||(x<8&&y>QN-9);
+{let d='';for(let y=0;y<QN;y++)for(let x=0;x<QN;x++)if(!fin(x,y)&&QB[y*QN+x])d+=`M${x} ${y}h1v1h-1z`;
+ const f=(x,y)=>`M${x} ${y}h7v7h-7zM${x+1} ${y+1}v5h5v-5zM${x+2} ${y+2}h3v3h-3z`;
+ $('#miniqr').outerHTML=`<svg viewBox="-1 -1 ${QN+2} ${QN+2}" aria-hidden="true"><path fill="#1e0b4b" fill-rule="evenodd" d="${d}${f(0,0)}${f(QN-7,0)}${f(0,QN-7)}"/></svg>`;}
+
+/* ---------- card faces drawn on 2D canvas (used as 3D textures) ---------- */
+const CW=1024,CH=646,CR='#faf9f6',CO='#ff6a4d',VD='#5b21b6',TOTAL=7;
+const F1='"Plus Jakarta Sans",system-ui,sans-serif',F2='Inter,system-ui,sans-serif';
+const mk=()=>{const c=document.createElement('canvas');c.width=CW;c.height=CH;return c};
+const fc=mk(),bc=mk(),fx=fc.getContext('2d'),bx=bc.getContext('2d');
+const st={count:5,pi:-1,pop:1,flipped:false};
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function mark(c,x,y,s){const u=s/32;c.fillStyle='#c4b5fd';rr(c,x+2*u,y+2*u,13*u,13*u,4*u);c.fill();c.fillStyle=CR;rr(c,x+17*u,y+5*u,13*u,7*u,3.5*u);c.fill();rr(c,x+2*u,y+17*u,13*u,13*u,4*u);c.fill();c.fillStyle=CO;rr(c,x+17*u,y+17*u,13*u,13*u,4*u);c.fill()}
+function cup(c,col){c.fillStyle=col;c.strokeStyle=col;c.lineCap='round';c.beginPath();c.moveTo(-20,-8);c.lineTo(20,-8);c.lineTo(16,14);c.quadraticCurveTo(15,20,9,20);c.lineTo(-9,20);c.quadraticCurveTo(-15,20,-16,14);c.closePath();c.fill();c.lineWidth=5;c.beginPath();c.arc(21,3,8,-1.3,1.3);c.stroke();c.lineWidth=4;for(const x of[-7,5]){c.beginPath();c.moveTo(x,-16);c.quadraticCurveTo(x+6,-22,x,-29);c.stroke()}}
+function gift(c,col,rib){c.fillStyle=col;c.strokeStyle=col;c.lineWidth=4;rr(c,-17,-3,34,22,3);c.fill();rr(c,-20,-12,40,10,3);c.fill();c.beginPath();c.ellipse(-7,-17,7,4.5,.5,0,Math.PI*2);c.stroke();c.beginPath();c.ellipse(7,-17,7,4.5,-.5,0,Math.PI*2);c.stroke();c.fillStyle=rib;c.fillRect(-3,-12,6,31)}
+function drawFront(){
+ const c=fx,k=st.count,g=c.createLinearGradient(0,0,CW,CH);g.addColorStop(0,'#7c3aed');g.addColorStop(1,'#43168f');
+ c.fillStyle=g;c.fillRect(0,0,CW,CH);c.fillStyle='rgba(250,249,246,.07)';c.beginPath();c.arc(CW*.9,-40,330,0,7);c.fill();c.beginPath();c.arc(60,CH+60,230,0,7);c.fill();
+ mark(c,56,50,48);c.textBaseline='middle';c.textAlign='left';c.fillStyle=CR;c.font=`800 34px ${F1}`;c.fillText('LoyalCard',118,75);
+ c.textAlign='right';c.font=`800 42px ${F1}`;c.fillText('Café Central',CW-56,70);c.font=`500 24px ${F2}`;c.fillStyle='rgba(250,249,246,.75)';c.fillText('Caffetteria',CW-56,110);
+ const step=(CW-112)/TOTAL,y=318,r=Math.min(50,step*.4);
+ for(let i=0;i<TOTAL;i++){const x=56+step*(i+.5),on=i<k,last=i===TOTAL-1,s=i===st.pi?st.pop:1;c.save();c.translate(x,y);
+  if(on){c.rotate(((i*37)%9-4)*.035+(1-s)*-.6);c.scale(s,s);c.fillStyle=last?CO:CR;c.beginPath();c.arc(0,0,r,0,7);c.fill();c.scale(r/50,r/50);last?gift(c,CR,CO):cup(c,VD)}
+  else{c.strokeStyle=last?CO:'rgba(250,249,246,.42)';c.lineWidth=4;c.setLineDash(last?[]:[10,9]);c.beginPath();c.arc(0,0,r-2,0,7);c.stroke();c.setLineDash([]);if(last){c.scale(r/50,r/50);gift(c,CO,'#5a22b5')}}
+  c.restore();if(last){c.textAlign='center';c.fillStyle=CO;c.font=`700 22px ${F2}`;c.fillText('Gratis',x,y+r+32)}}
+ c.textAlign='left';
+ if(k>=TOTAL){const t='Premio pronto: caffè gratis';c.font=`700 28px ${F2}`;const w=c.measureText(t).width+52;c.fillStyle=CO;rr(c,56,CH-120,w,64,32);c.fill();c.fillStyle='#2b0a00';c.fillText(t,82,CH-88)}
+ else{c.fillStyle=CR;c.font=`600 28px ${F2}`;c.fillText('6 caffè, il 7° è gratis',56,CH-86)}
+ c.textAlign='right';c.fillStyle=CR;c.font=`800 64px ${F1}`;c.fillText(`${k}/${TOTAL}`,CW-56,CH-88)}
+function drawBack(){
+ const c=bx,g=c.createLinearGradient(0,0,CW,CH);g.addColorStop(0,'#3a1185');g.addColorStop(1,'#1e0b4b');c.fillStyle=g;c.fillRect(0,0,CW,CH);
+ c.fillStyle='rgba(250,249,246,.06)';c.beginPath();c.arc(CW,CH,300,0,7);c.fill();
+ const q=400,qx=64,qy=(CH-q)/2,cell=(q-56)/QN,ox=qx+28,oy=qy+28;c.fillStyle=CR;rr(c,qx,qy,q,q,30);c.fill();c.fillStyle='#1e0b4b';
+ for(let y=0;y<QN;y++)for(let x=0;x<QN;x++)if(!fin(x,y)&&QB[y*QN+x])c.fillRect(ox+x*cell,oy+y*cell,cell+.6,cell+.6);
+ for(const[fx0,fy0]of[[0,0],[QN-7,0],[0,QN-7]]){const X=ox+fx0*cell,Y=oy+fy0*cell;c.fillStyle='#1e0b4b';rr(c,X,Y,7*cell,7*cell,cell*1.6);c.fill();c.fillStyle=CR;rr(c,X+cell,Y+cell,5*cell,5*cell,cell);c.fill();c.fillStyle='#1e0b4b';rr(c,X+2*cell,Y+2*cell,3*cell,3*cell,cell*.7);c.fill()}
+ const tx=qx+q+48;c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle=CR;c.font=`800 42px ${F1}`;c.fillText('Mostra il QR',tx,210);c.fillText('alla cassa',tx,260);
+ c.font=`500 26px ${F2}`;c.fillStyle='rgba(250,249,246,.78)';c.fillText('Lo staff lo scansiona',tx,322);c.fillText('e aggiunge il timbro.',tx,358);
+ c.font=`600 24px ${F2}`;c.fillStyle=CO;c.fillText('Carta LC-7F3A-92',tx,446);mark(c,tx,CH-118,40);c.fillStyle='rgba(250,249,246,.7)';c.fillText('loyalcard.net',tx+54,CH-90)}
+drawFront();drawBack();
+
+/* ---------- card driver: flat fallback first, replaced by three.js when ready ---------- */
+const stage=$('#stage'),flat=$('#flat');flat.append(fc,bc);bc.hidden=true;
+let drv={dirty(){},burst(){},spin(){},
+ punch(){M.animate(flat,{scale:[.94,1]},sp({type:'spring',stiffness:500,damping:12}))},
+ flip(b){done(M.animate(flat,{rotateY:[0,90]},sp({duration:.18})),()=>{fc.hidden=b;bc.hidden=!b;M.animate(flat,{rotateY:[-90,0]},sp({type:'spring',stiffness:300,damping:20}))})}};
+const redraw=()=>{drawFront();drv.dirty()};
+
+/* ---------- stamping demo (Motion springs) ---------- */
+const flipBtn=$('#flipBtn'),stampBtn=$('#stampBtn');
+function setFlip(b,fromDrag){st.flipped=b;flipBtn.querySelector('span').textContent=b?'Mostra timbri':'Mostra QR';if(!fromDrag)drv.flip(b)}
+function ui(){const n=$('#cnt');n.textContent=st.count;M.animate(n,{y:[-14,0],opacity:[0,1]},sp({type:'spring',stiffness:500,damping:18}));M.animate('#bar',{scaleX:st.count/TOTAL},sp({type:'spring',stiffness:220,damping:22}));const full=st.count>=TOTAL;stampBtn.querySelector('span').textContent=full?'Riscatta premio':'Timbra +1';stampBtn.classList.toggle('done',full)}
+let tt;
+function toast(t,d){const el=$('#toast');el.querySelector('b').textContent=t;el.querySelector('span span').textContent=d;el.hidden=false;M.animate(el,{y:[60,0],opacity:[0,1],scale:[.9,1]},sp({type:'spring',stiffness:420,damping:24}));clearTimeout(tt);tt=setTimeout(()=>done(M.animate(el,{y:40,opacity:0},sp({duration:.25})),()=>{el.hidden=true}),2800)}
+function stamp(){
+ if(st.count>=TOTAL){st.count=0;st.pi=-1;redraw();ui();drv.spin();toast('Premio riscattato','La carta riparte da zero. Buon caffè!');return}
+ const go=()=>{st.count++;st.pi=st.count-1;st.pop=0;redraw();drv.punch();ui();
+  M.animate(0,1,sp({type:'spring',stiffness:380,damping:11,onUpdate:v=>{st.pop=v;redraw()}}));
+  if(st.count===TOTAL)setTimeout(()=>{drv.burst();drv.spin();toast('Premio sbloccato!','Il 7° caffè da Café Central è gratis.')},420)};
+ if(st.flipped){setFlip(false);setTimeout(go,700)}else go()}
+stampBtn.addEventListener('click',stamp);
+flipBtn.addEventListener('click',()=>setFlip(!st.flipped));
+M.press('.btn,.rnav button,.sw',el=>{M.animate(el,{scale:.95},sp({type:'spring',stiffness:700,damping:30}));return()=>M.animate(el,{scale:1},sp({type:'spring',stiffness:500,damping:14}))});
+
+/* ---------- examples rail (Motion inView) ---------- */
+const rx=$('#rx');
+if(!RM){$$('.dots i').forEach(i=>{i.style.transform='scale(0)'});M.inView('.ex',el=>{M.animate(el.querySelectorAll('.dots i'),{scale:[0,1]},{delay:M.stagger(.06),type:'spring',stiffness:500,damping:13})},{amount:.5})}
+const by=d=>{const c=rx.querySelector('.ex');rx.scrollBy({left:d*(c.offsetWidth+16),behavior:RM?'auto':'smooth'})};
+$('#prev').addEventListener('click',()=>by(-1));$('#next').addEventListener('click',()=>by(1));
+rx.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();by(1)}if(e.key==='ArrowLeft'){e.preventDefault();by(-1)}});
+
+/* ---------- pricing toggle ---------- */
+let yearly=false;const sw=$('#sw');
+sw.addEventListener('click',()=>{yearly=!yearly;sw.setAttribute('aria-checked',String(yearly));M.animate(sw.firstElementChild,{x:yearly?26:0},sp({type:'spring',stiffness:500,damping:28}));
+ $$('.amt').forEach(el=>{const to=+(yearly?el.dataset.y:el.dataset.m);if(G&&!RM){const o={v:+el.textContent};G.to(o,{v:to,duration:.7,ease:'power3.out',onUpdate:()=>{el.textContent=Math.round(o.v)}})}else el.textContent=to});
+ $$('.yr').forEach(el=>{el.textContent=yearly&&el.dataset.t?el.dataset.t:' '})});
+
+/* ---------- FAQ accordion (Motion height) ---------- */
+$$('.qa button').forEach(b=>b.addEventListener('click',()=>{const p=b.nextElementSibling,open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!open));
+ if(open){p.style.height=p.scrollHeight+'px';done(M.animate(p,{height:'0px',opacity:0},sp({duration:.28,ease:'easeOut'})),()=>{p.hidden=true})}
+ else{p.hidden=false;p.style.height='0px';done(M.animate(p,{height:p.scrollHeight+'px',opacity:[0,1]},sp({type:'spring',bounce:0,visualDuration:.35})),()=>{p.style.height='auto'})}}));
+
+/* ---------- GSAP: intro, scroll reveals, steps line, scanner loop ---------- */
+$$('.ln').forEach(l=>{const w=l.textContent.trim().split(/\s+/);l.textContent='';w.forEach((t,i)=>{const o=document.createElement('span'),n=document.createElement('span');o.className='wd';n.textContent=t;o.append(n);l.append(o);if(i<w.length-1)l.append(' ')})});
+const lis=$$('.step'),rail=$('#rail');
+const stpEl=$('#steps'),off=el=>{let x=el.offsetWidth/2,y=el.offsetHeight/2;while(el&&el!==stpEl){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return[x,y]};
+const place=()=>{const b=$$('.bdg'),[ax,ay]=off(b[0]),[zx,zy]=off(b[b.length-1]);Object.assign(rail.style,{left:ax-1.5+'px',top:ay-1.5+'px',width:Math.max(3,zx-ax+3)+'px',height:Math.max(3,zy-ay+3)+'px'})};
+const railRO=new ResizeObserver(place);railRO.observe($('#steps'));
+if(G&&ST){
+ if(!RM){
+  G.timeline({defaults:{ease:'power4.out'}}).from('.wd>span',{yPercent:115,duration:1.1,stagger:.06}).from('.hero .sub,.hero .ctas',{y:22,opacity:0,duration:.9,stagger:.1},'-=.7').from('.ctl,.hint',{y:24,opacity:0,duration:.9,stagger:.08},'-=.6');
+  G.set('.rv',{y:36,opacity:0});
+  ST.batch('.rv',{start:'top 92%',once:true,onEnter:b=>G.to(b,{y:0,opacity:1,stagger:.08,duration:.85,ease:'power3.out',overwrite:true})});
+  const mm=G.matchMedia();
+  mm.add({w:'(min-width:760px)',n:'(max-width:759.98px)'},c=>{const ax=c.conditions.w?'scaleX':'scaleY';G.set('#fill',{scaleX:1,scaleY:1});
+   G.fromTo('#fill',{[ax]:0},{[ax]:1,ease:'none',scrollTrigger:{trigger:'#steps',start:'top 72%',end:'bottom 58%',scrub:.5,onUpdate:s=>lis.forEach((li,i)=>li.classList.toggle('on',s.progress>=i/(lis.length-1)-.04))}})});
+ }else lis.forEach(li=>li.classList.add('on'));
+ const q=G.utils.selector('#scan');
+ const tl=G.timeline({repeat:-1,repeatDelay:.5,paused:true,defaults:{ease:'power2.inOut'}});
+ tl.set(q('.ok'),{autoAlpha:0,scale:.92}).set(q('.sheet'),{y:0,yPercent:110}).set(q('.tap'),{scale:0,autoAlpha:0}).set(q('.pick'),{clearProps:'backgroundColor,color'}).set(q('.vf'),{'--cc':'#faf9f6'})
+  .fromTo(q('.beam'),{top:'8%'},{top:'88%',duration:.85,repeat:2,yoyo:true})
+  .to(q('.vf'),{'--cc':'#ff6a4d',duration:.15})
+  .to(q('.sheet'),{yPercent:0,duration:.55,ease:'power3.out'},'+=.15')
+  .to(q('.tap'),{scale:1,autoAlpha:1,duration:.3,ease:'back.out(2)'},'+=.4')
+  .to(q('.pick'),{backgroundColor:'#6d28d9',color:'#faf9f6',duration:.2},'<.1')
+  .to(q('.tap'),{scale:1.9,autoAlpha:0,duration:.45},'>')
+  .to(q('.sheet'),{yPercent:110,duration:.45,ease:'power3.in'},'+=.1')
+  .to(q('.ok'),{autoAlpha:1,scale:1,duration:.55,ease:'back.out(1.6)'},'-=.1')
+  .fromTo(q('.okm i'),{scaleX:4/7},{scaleX:5/7,duration:.8,ease:'power3.out'},'-=.2')
+  .fromTo(q('.okn'),{textContent:4},{textContent:5,snap:{textContent:1},duration:.3},'<')
+  .to({},{duration:1.6});
+ if(!RM)ST.create({trigger:'#scan',start:'top 92%',end:'bottom 8%',onToggle:s=>{s.isActive?tl.play():tl.pause()}});
+ else tl.progress(.97).pause();
+ if(document.fonts)document.fonts.ready.then(()=>ST.refresh());
+}
+
+/* ---------- three.js: the 3D card ---------- */
+const S={rotY:0,rz:0,sc:1,lift:0,scroll:0,sp:0,drag:false};
+function init3D(T,RoomEnvironment){
+ const r=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
+ r.setPixelRatio(Math.min(devicePixelRatio,2));r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.1;
+ const cv=r.domElement;cv.className='gl';cv.setAttribute('role','img');cv.setAttribute('aria-label','Carta fedeltà 3D di Café Central');stage.append(cv);
+ const scene=new T.Scene(),pm=new T.PMREMGenerator(r);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.6;pm.dispose();
+ const cam=new T.PerspectiveCamera(30,1,.1,50),kl=new T.DirectionalLight(0xffffff,1.4);kl.position.set(2,3,5);scene.add(kl);
+ const W=3.4,H=2.14,R=.17,D=.03,B=.012,x0=-W/2,y0=-H/2,P=Math.PI;
+ const sh=new T.Shape();sh.moveTo(x0+R,y0);sh.lineTo(x0+W-R,y0);sh.absarc(x0+W-R,y0+R,R,-P/2,0);sh.lineTo(x0+W,y0+H-R);sh.absarc(x0+W-R,y0+H-R,R,0,P/2);sh.lineTo(x0+R,y0+H);sh.absarc(x0+R,y0+H-R,R,P/2,P);sh.lineTo(x0,y0+R);sh.absarc(x0+R,y0+R,R,P,P*1.5);
+ const body=new T.ExtrudeGeometry(sh,{depth:D,bevelEnabled:true,bevelThickness:B,bevelSize:B,bevelSegments:4,curveSegments:24});body.translate(0,0,-D/2);
+ const face=new T.ShapeGeometry(sh,24),pa=face.attributes.position,ua=face.attributes.uv;for(let i=0;i<pa.count;i++)ua.setXY(i,(pa.getX(i)-x0)/W,(pa.getY(i)-y0)/H);
+ const tex=c=>{const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=r.capabilities.getMaxAnisotropy();return t};
+ const ft=tex(fc),bt=tex(bc),mat=o=>new T.MeshPhysicalMaterial({roughness:.42,metalness:0,clearcoat:1,clearcoatRoughness:.08,...o});
+ const card=new T.Group(),piv=new T.Group(),zF=D/2+B+.001;piv.add(card);scene.add(piv);
+ const front=new T.Mesh(face,mat({map:ft})),back=new T.Mesh(face.clone().rotateY(P),mat({map:bt}));front.position.z=zF;back.position.z=-zF;
+ card.add(new T.Mesh(body,mat({color:0x5b21b6,roughness:.3,metalness:.2})),front,back);
+ const N=150,cf=new T.InstancedMesh(new T.PlaneGeometry(.09,.05),new T.MeshBasicMaterial({side:T.DoubleSide,toneMapped:false}),N);cf.frustumCulled=false;scene.add(cf);
+ const pal=[0xff6a4d,0xfaf9f6,0xc4b5fd,0xffd166,0x8b5cf6].map(c=>new T.Color(c));for(let i=0;i<N;i++)cf.setColorAt(i,pal[i%pal.length]);cf.count=0;
+ const pts=Array.from({length:N},()=>({p:new T.Vector3(),v:new T.Vector3(),r:new T.Euler(),w:new T.Vector3(),l:0})),dm=new T.Object3D();let live=0;
+ function burst(){if(RM)return;for(const o of pts){o.p.set((Math.random()-.5)*W*.8,(Math.random()-.5)*H*.6,.2);card.localToWorld(o.p);o.v.set((Math.random()-.5)*5,Math.random()*4+2,Math.random()*2.5+.5);o.r.set(Math.random()*6,Math.random()*6,0);o.w.set((Math.random()-.5)*14,(Math.random()-.5)*14,(Math.random()-.5)*8);o.l=1.6+Math.random()*1.2}cf.count=N;live=3}
+ function stepC(dt){if(live<=0)return;live-=dt;for(let i=0;i<N;i++){const o=pts[i];o.l-=dt;o.v.y-=6*dt;o.v.multiplyScalar(1-1.2*dt);o.p.addScaledVector(o.v,dt);o.r.x+=o.w.x*dt;o.r.y+=o.w.y*dt;o.r.z+=o.w.z*dt;dm.position.copy(o.p);dm.rotation.copy(o.r);dm.scale.setScalar(Math.max(0,Math.min(1,o.l*2)));dm.updateMatrix();cf.setMatrixAt(i,dm.matrix)}cf.instanceMatrix.needsUpdate=true;if(live<=0)cf.count=0}
+ const fit=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;const t=Math.tan(cam.fov*P/360);cam.position.z=Math.max(H*1.32/2/t,W*1.22/2/(t*cam.aspect));cam.updateProjectionMatrix()};
+ const stageRO=new ResizeObserver(fit);stageRO.observe(stage);fit();
+ let last=performance.now(),tt3=0,on=false;
+ function tick(now){const dt=Math.min(.05,(now-last)/1000),id=RM?0:1;last=now;tt3+=dt;S.sp+=(S.scroll-S.sp)*Math.min(1,dt*8);
+  piv.rotation.y=S.rotY+(S.drag?0:Math.sin(tt3*.6)*.09*id);piv.rotation.x=-.06+Math.sin(tt3*.9)*.05*id+S.sp*.9;
+  piv.position.y=Math.sin(tt3*1.2)*.05*id+S.sp*.7;piv.position.z=S.lift;card.rotation.z=S.rz;card.scale.setScalar(S.sc);stepC(dt);r.render(scene,cam)}
+ const run=v=>{if(v===on)return;on=v;last=performance.now();r.setAnimationLoop(v?tick:null)};
+ const stageIO=new IntersectionObserver(e=>run(e[0].isIntersecting));stageIO.observe(stage);
+ let px=0,lt=0,vel=0;
+ cv.addEventListener('pointerdown',e=>{S.drag=true;px=e.clientX;lt=e.timeStamp;vel=0;G.killTweensOf(S,'rotY');cv.style.cursor='grabbing'});
+ addEventListener('pointermove',e=>{if(!S.drag)return;const d=(e.clientX-px)*.011,dt=Math.max(8,e.timeStamp-lt);px=e.clientX;lt=e.timeStamp;S.rotY+=d;vel=d/dt*1000});
+ const up=()=>{if(!S.drag)return;S.drag=false;cv.style.cursor='';const k=Math.round((S.rotY+vel*.15)/P);G.to(S,{rotY:k*P,duration:1.3,ease:'elastic.out(1,.55)'});setFlip(Math.abs(k)%2===1,true)};
+ addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ drv={dirty(){ft.needsUpdate=true;bt.needsUpdate=true},burst,
+  punch(){G.timeline().to(S,{sc:.93,rz:(Math.random()-.5)*.16,lift:-.35,duration:.11,ease:'power2.out'}).to(S,{sc:1,rz:0,lift:0,duration:1.1,ease:'elastic.out(1,.38)'})},
+  flip(b){G.killTweensOf(S,'rotY');let k=Math.round(S.rotY/P);if((Math.abs(k)%2===1)!==b)k+=1;G.to(S,{rotY:k*P,duration:RM?0:1.1,ease:'power3.inOut'});if(!RM)G.timeline().to(S,{lift:.8,duration:.5,ease:'power2.out'}).to(S,{lift:0,duration:.7,ease:'power2.inOut'})},
+  spin(){if(RM)return;G.killTweensOf(S,'rotY');const k=Math.round(S.rotY/P);G.to(S,{rotY:(k+2)*P,duration:1.6,ease:'power4.out'})}};
+ cv.style.opacity='1';M.animate(cv,{opacity:[0,1]},sp({duration:.6}));done(M.animate(flat,{opacity:0},sp({duration:.35})),()=>{flat.hidden=true});
+ if(!RM)G.fromTo(S,{rotY:-P*1.2,lift:-3},{rotY:0,lift:0,duration:1.9,ease:'expo.out'});
+ ST.create({trigger:'#stage',start:'top 64px',end:'bottom top',onUpdate:s=>{S.scroll=RM?0:s.progress}});
+}
+if(document.fonts&&document.fonts.load)Promise.all([`800 42px ${F1}`,`600 28px ${F2}`,`500 24px ${F2}`,`700 28px ${F2}`].map(f=>document.fonts.load(f))).then(()=>{drawFront();drawBack();drv.dirty()}).catch(()=>{});
+if(G&&ST)Promise.all([import('three'),import('three/addons/environments/RoomEnvironment.js')]).then(([T,E])=>init3D(T,E.RoomEnvironment)).catch(e=>console.warn('3D non disponibile, uso la carta piatta',e));
+}
+</script>
+</body>
+</html>

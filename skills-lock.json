@@ -63,6 +63,13 @@
       "skillPath": "skills/gsap-utils/SKILL.md",
       "source": "greensock/gsap-skills",
       "sourceType": "github"
+    },
+    "motion": {
+      "computedHash": "375c981f113731fad64def9361da038dcc3a6989329c674c971b21e422b8517f",
+      "source": "motion.dev",
+      "sourceType": "well-known",
+      "sourceUrl": "https://motion.dev",
+      "wellKnownDigest": "sha256:5f0b209cf413020903bfdd49303a97d465f08c7738645a93946b08a5f28f9cd7"
     }
   },
   "version": 2

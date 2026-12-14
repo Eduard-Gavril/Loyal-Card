@@ -1,4 +1,5 @@
 import ClientShell from '@/components/client/ClientShell'
+import PhoneInput from '@/components/PhoneInput'
 import { IosIcon } from '@/components/landing/ios'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -21,6 +22,9 @@ const TXT: Record<Lang, Record<string, string>> = {
     slugTaken: 'Questo indirizzo è già in uso.',
     slugOk: 'Disponibile',
     email: 'Email del titolare',
+    phone: 'Numero di telefono',
+    note: 'Messaggio per LoyalCard (facoltativo)',
+    noteHint: 'Raccontaci che attività hai e dove si trova: ci aiuta ad approvarla prima.',
     password: 'Password (almeno 8 caratteri)',
     terms1: 'Ho letto e accetto le ',
     terms2: 'condizioni per le attività e l\'accordo sul trattamento dei dati',
@@ -47,6 +51,9 @@ const TXT: Record<Lang, Record<string, string>> = {
     slugTaken: 'Această adresă este deja folosită.',
     slugOk: 'Disponibil',
     email: 'Emailul proprietarului',
+    phone: 'Număr de telefon',
+    note: 'Mesaj pentru LoyalCard (opțional)',
+    noteHint: 'Spune-ne ce afacere ai și unde se află: ne ajută să o aprobăm mai repede.',
     password: 'Parolă (minimum 8 caractere)',
     terms1: 'Am citit și accept ',
     terms2: 'condițiile pentru afaceri și acordul de prelucrare a datelor',
@@ -73,6 +80,9 @@ const TXT: Record<Lang, Record<string, string>> = {
     slugTaken: 'This address is already taken.',
     slugOk: 'Available',
     email: "Owner's email",
+    phone: 'Phone number',
+    note: 'Message to LoyalCard (optional)',
+    noteHint: 'Tell us what your business does and where it is: it helps us approve it sooner.',
     password: 'Password (at least 8 characters)',
     terms1: 'I have read and accept the ',
     terms2: 'business terms and the data processing agreement',
@@ -108,6 +118,8 @@ export default function BusinessSignup() {
   const [slugState, setSlugState] = useState<'idle' | 'checking' | 'ok' | 'bad' | 'taken'>('idle')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [phone, setPhone] = useState('')
+  const [note, setNote] = useState('')
   const [accepted, setAccepted] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -153,7 +165,7 @@ export default function BusinessSignup() {
   }
 
   const canSubmit =
-    !loading && name.trim().length >= 2 && slugState === 'ok' && /\S+@\S+\.\S+/.test(email) && password.length >= 8 && accepted
+    !loading && name.trim().length >= 2 && slugState === 'ok' && /\S+@\S+\.\S+/.test(email) && password.length >= 8 && /^\+\d{8,15}$/.test(phone) && accepted
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -169,6 +181,8 @@ export default function BusinessSignup() {
           data: {
             business_name: name.trim(),
             business_slug: slug,
+            contact_phone: phone,
+            contact_note: note.trim(),
             terms_accepted: true,
             terms_version: BUSINESS_TERMS_VERSION,
             locale: language,
@@ -249,6 +263,17 @@ export default function BusinessSignup() {
           <div className="cs-field">
             <label htmlFor="biz-pass" className="cs-label">{L.password}</label>
             <input id="biz-pass" type="password" className="cs-input" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" minLength={8} required disabled={loading} />
+          </div>
+
+          <div className="cs-field">
+            <span className="cs-label">{L.phone}</span>
+            <PhoneInput value={phone} onChange={setPhone} />
+          </div>
+
+          <div className="cs-field">
+            <label htmlFor="biz-note" className="cs-label">{L.note}</label>
+            <textarea id="biz-note" className="cs-input" rows={3} value={note} onChange={(e) => setNote(e.target.value)} maxLength={500} disabled={loading} />
+            <p style={{ fontSize: 13, opacity: 0.75, margin: '6px 2px 0' }}>{L.noteHint}</p>
           </div>
 
           <label style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontSize: 14, lineHeight: 1.45 }}>

@@ -41,6 +41,8 @@ interface PendingSignup {
   name: string
   slug: string
   owner_email: string | null
+  contact_phone?: string | null
+  contact_note?: string | null
   requested_at: string
 }
 
@@ -476,6 +478,12 @@ export default function SuperAdminDashboard() {
                         <p className="text-sm text-gray-400 truncate">
                           /{req.slug}{req.owner_email ? ` · ${req.owner_email}` : ''} · {new Date(req.requested_at).toLocaleString()}
                         </p>
+                        {req.contact_phone && (
+                          <a href={`tel:${req.contact_phone}`} className="text-sm text-amber-300 underline">{req.contact_phone}</a>
+                        )}
+                        {req.contact_note && (
+                          <p className="text-sm text-gray-200 whitespace-pre-wrap break-words mt-1">{req.contact_note}</p>
+                        )}
                       </div>
                       <div className="flex gap-2">
                         <button

@@ -21,7 +21,7 @@ const DOCS: Record<Lang, Doc> = {
         'Queste condizioni regolano il rapporto tra noi e l\'attività commerciale ("l\'Attività", "tu") che crea un profilo per offrire una carta fedeltà ai propri clienti. Se registri l\'Attività per conto di un\'impresa, dichiari di avere il potere di vincolarla.',
       ] },
       { h: '2. Registrazione e approvazione', p: [
-        'La registrazione richiede un indirizzo email verificato. Le informazioni fornite devono essere vere e aggiornate.',
+        'La registrazione richiede un indirizzo email verificato e un numero di telefono, usato per verificare la richiesta e contattarti. Le informazioni fornite devono essere vere e aggiornate.',
         'Ogni richiesta è valutata manualmente: finché non è approvata, il profilo non è visibile ai clienti. Possiamo rifiutare una richiesta senza obbligo di motivazione; in tal caso il profilo e le credenziali creati vengono cancellati. Le richieste non gestite entro 30 giorni vengono cancellate automaticamente.',
         'L\'indirizzo del profilo (slug) è scelto da te alla registrazione e non può essere modificato in seguito, perché è usato nei link e nei QR code. Non sono ammessi nomi che violano diritti altrui o che inducono in errore.',
       ] },
@@ -113,7 +113,7 @@ const DOCS: Record<Lang, Doc> = {
         'Aceste condiții reglementează relația dintre noi și afacerea ("Afacerea", "tu") care își creează un profil pentru a oferi clienților un card de fidelitate. Dacă înregistrezi Afacerea în numele unei firme, declari că ai puterea de a o reprezenta.',
       ] },
       { h: '2. Înregistrare și aprobare', p: [
-        'Înregistrarea necesită o adresă de email verificată. Informațiile furnizate trebuie să fie reale și actuale.',
+        'Înregistrarea necesită o adresă de email verificată și un număr de telefon, folosit pentru verificarea cererii și pentru a te contacta. Informațiile furnizate trebuie să fie reale și actuale.',
         'Fiecare cerere este evaluată manual: până la aprobare, profilul nu este vizibil clienților. Putem refuza o cerere fără obligația de a o motiva; în acest caz profilul și datele de acces create sunt șterse. Cererile netratate în 30 de zile sunt șterse automat.',
         'Adresa profilului (slug) este aleasă de tine la înregistrare și nu poate fi modificată ulterior, deoarece este folosită în linkuri și coduri QR. Nu sunt permise nume care încalcă drepturile altora sau induc în eroare.',
       ] },
@@ -205,7 +205,7 @@ const DOCS: Record<Lang, Doc> = {
         'These terms govern the relationship between us and the business ("the Business", "you") that creates a profile to offer a loyalty card to its customers. If you register the Business on behalf of a company, you confirm you have the authority to bind it.',
       ] },
       { h: '2. Signup and approval', p: [
-        'Signing up requires a verified email address. The information you provide must be true and up to date.',
+        'Signing up requires a verified email address and a phone number, used to check the request and to contact you. The information you provide must be true and up to date.',
         'Every request is reviewed manually: until it is approved, the profile is not visible to customers. We may refuse a request without giving a reason; in that case the profile and login created are deleted. Requests not handled within 30 days are deleted automatically.',
         'The profile address (slug) is chosen by you at signup and cannot be changed afterwards, because it is used in links and QR codes. Names that infringe the rights of others or are misleading are not allowed.',
       ] },

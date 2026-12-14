@@ -11,7 +11,9 @@
   # to it: "." is frontend/ itself and "../netlify.toml" is this file. Writing
   # "frontend/" here matches nothing from inside frontend/, so git sees "no
   # changes" and every build is skipped, even commits that touch the frontend.
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ../netlify.toml"
+  # Without a build cache Netlify sets CACHED_COMMIT_REF equal to COMMIT_REF:
+  # the diff is then always empty, so in that case we must build.
+  ignore = '[ "$CACHED_COMMIT_REF" != "$COMMIT_REF" ] && git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ../netlify.toml'
 
 [build.environment]
   NODE_VERSION = "18"

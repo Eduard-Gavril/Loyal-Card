@@ -1,3 +1,4 @@
+import { PRICING_VISIBLE } from '@/lib/features'
 import LegalBackdrop from '@/components/legal/LegalBackdrop'
 import { useNavigate } from 'react-router-dom'
 
@@ -38,7 +39,7 @@ export default function PrivacyPolicy() {
 
             <ul>
               <li>Visit our website at <a href="https://loyalcard.net" className="text-primary-600 hover:text-primary-700">https://loyalcard.net</a> or any website of ours that links to this Privacy Notice</li>
-              <li>Use LoyalCard. LoyalCard is a multi-tenant Software-as-a-Service (SaaS) platform that provides digital loyalty program management for businesses of all sizes. Our platform enables merchants to: Create product-based loyalty programs (e.g., "buy 5 coffees, get 1 free"), Issue digital QR-code loyalty cards to customers, Scan and track customer purchases in real-time, Manage multiple reward tiers and product categories, Access analytics and reports on customer engagement, Customize branding with white-label options (on paid plans). Customers receive instant digital loyalty cards without registration or app downloads. When making purchases, they simply show their QR code for staff to scan, automatically tracking their loyalty progress. We offer tiered subscription plans from €0/month (Starter) to €149/month (Enterprise), with features scaling based on number of locations, active customers, and advanced functionality.</li>
+              <li>Use LoyalCard. LoyalCard is a multi-tenant Software-as-a-Service (SaaS) platform that provides digital loyalty program management for businesses of all sizes. Our platform enables merchants to: Create product-based loyalty programs (e.g., "buy 5 coffees, get 1 free"), Issue digital QR-code loyalty cards to customers, Scan and track customer purchases in real-time, Manage multiple reward tiers and product categories, Access analytics and reports on customer engagement, Customize branding with white-label options{PRICING_VISIBLE && ' (on paid plans)'}. Customers receive instant digital loyalty cards without registration or app downloads. When making purchases, they simply show their QR code for staff to scan, automatically tracking their loyalty progress. {PRICING_VISIBLE ? 'We offer tiered subscription plans from €0/month (Starter) to €149/month (Enterprise), with features scaling based on number of locations, active customers, and advanced functionality.' : 'The service is currently free of charge.'}</li>
               <li>Engage with us in other related ways, including any marketing or events</li>
             </ul>
 
@@ -206,10 +207,12 @@ export default function PrivacyPolicy() {
                 <strong>To send administrative information to you.</strong> We may process your information to send you details 
                 about our products and services, changes to our terms and policies, and other similar information.
               </li>
+              {PRICING_VISIBLE && (
               <li>
                 <strong>To fulfil and manage your orders.</strong> We may process your information to fulfil and manage your 
                 orders, payments, returns, and exchanges made through the Services.
               </li>
+              )}
               <li>
                 <strong>To send you marketing and promotional communications.</strong> We may process the personal information 
                 you send to us for our marketing purposes, if this is in accordance with your marketing preferences. You can 

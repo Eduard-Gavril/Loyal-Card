@@ -1,3 +1,4 @@
+import { PRICING_VISIBLE } from '@/lib/features'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { useAuthStore } from './store'
 import { useEffect, useState, Suspense } from 'react'
@@ -253,7 +254,7 @@ VITE_SUPABASE_ANON_KEY=[tua-anon-key]`}
           <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="/cookie-policy" element={<CookiePolicy />} />
           <Route path="/terms" element={<TermsOfService />} />
-          <Route path="/refund" element={<RefundPolicy />} />
+          <Route path="/refund" element={PRICING_VISIBLE ? <RefundPolicy /> : <Navigate to="/terms" replace />} />
           <Route path="/acceptable-use" element={<AcceptableUsePolicy />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/business-terms" element={<BusinessTerms />} />

@@ -2,7 +2,7 @@ import { View, StyleSheet, ActivityIndicator } from 'react-native'
 import { useRouter } from 'expo-router'
 import { useClientStore } from '@/store'
 import { getTranslation } from '@/lib/i18n'
-import { PLAN_NAMES } from '@/lib/plan'
+import { PLAN_NAMES, PRICING_VISIBLE } from '@/lib/plan'
 import { useSettings } from '@/lib/settingsContext'
 import { colors } from '@/theme'
 import { ScreenScroll } from '@/ui/Screen'
@@ -40,12 +40,14 @@ export default function AdminSettingsMenu() {
           value={hasPosition ? form.city || undefined : a.settingsNotSet}
           onPress={() => router.push('/admin/settings/location')}
         />
-        <ListRow
-          icon="card-outline"
-          title={a.settingsPlan}
-          value={plan ? PLAN_NAMES[plan.effective_plan] : undefined}
-          onPress={() => router.push('/admin/settings/plan')}
-        />
+        {PRICING_VISIBLE && (
+          <ListRow
+            icon="card-outline"
+            title={a.settingsPlan}
+            value={plan ? PLAN_NAMES[plan.effective_plan] : undefined}
+            onPress={() => router.push('/admin/settings/plan')}
+          />
+        )}
       </ListGroup>
 
       {/* Owner only: staff can't reach Settings at all, the check stays as defense-in-depth */}

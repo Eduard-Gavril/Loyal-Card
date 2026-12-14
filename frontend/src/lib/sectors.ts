@@ -47,7 +47,7 @@ export const sectors: Record<SectorId, Record<SeoLang, SectorCopy>> = {
       faq: [
         { q: 'Do my customers need to install an app?', a: 'No. The loyalty card works in the phone’s browser and can be added to the home screen. Customers just scan a QR code.' },
         { q: 'Can I set the rule myself, like "buy 9, get the 10th free"?', a: 'Yes. You choose how many stamps are needed and what the reward is, and you can change it later.' },
-        { q: 'How much does it cost for a single café?', a: 'There is a free plan with 1 location and up to 50 active customers per month. Paid plans add more locations, more customers and analytics.' },
+        { q: 'How much does it cost for a single café?', a: 'It is free: no setup fees and nothing to pay.' },
         { q: 'What happens if a customer gets a new phone?', a: 'The card is tied to the customer’s account, so it can be recovered on the new phone and the stamps are not lost.' },
       ],
     },
@@ -73,7 +73,7 @@ export const sectors: Record<SectorId, Record<SeoLang, SectorCopy>> = {
       faq: [
         { q: 'I miei clienti devono scaricare un’app?', a: 'No. La carta fedeltà funziona nel browser del telefono e si può aggiungere alla schermata Home. Basta scansionare un QR code.' },
         { q: 'Posso impostare io la regola, ad esempio "9 caffè e il decimo è gratis"?', a: 'Sì. Scegli tu quanti timbri servono e qual è il premio, e puoi modificarli in seguito.' },
-        { q: 'Quanto costa per un solo bar?', a: 'Esiste un piano gratuito con 1 sede e fino a 50 clienti attivi al mese. I piani a pagamento aggiungono sedi, clienti e statistiche.' },
+        { q: 'Quanto costa per un solo bar?', a: 'È gratuito: nessun costo di attivazione e niente da pagare.' },
         { q: 'Cosa succede se il cliente cambia telefono?', a: 'La carta è legata all’account del cliente, quindi si recupera sul nuovo telefono senza perdere i timbri.' },
       ],
     },
@@ -99,7 +99,7 @@ export const sectors: Record<SectorId, Record<SeoLang, SectorCopy>> = {
       faq: [
         { q: 'Clienții mei trebuie să instaleze o aplicație?', a: 'Nu. Cardul funcționează în browserul telefonului și poate fi adăugat pe ecranul principal. Clientul scanează doar un cod QR.' },
         { q: 'Pot stabili singur regula, de exemplu „9 cafele, a 10-a gratis"?', a: 'Da. Alegi tu câte ștampile sunt necesare și care este recompensa, iar le poți schimba oricând.' },
-        { q: 'Cât costă pentru o singură cafenea?', a: 'Există un plan gratuit cu 1 locație și până la 50 de clienți activi pe lună. Planurile plătite adaugă locații, clienți și statistici.' },
+        { q: 'Cât costă pentru o singură cafenea?', a: 'Este gratuit: fără costuri de activare și nimic de plătit.' },
         { q: 'Ce se întâmplă dacă clientul își schimbă telefonul?', a: 'Cardul este legat de contul clientului, deci poate fi recuperat pe noul telefon fără să se piardă ștampilele.' },
       ],
     },
@@ -129,7 +129,7 @@ export const sectors: Record<SectorId, Record<SeoLang, SectorCopy>> = {
         { q: 'Can the reward be a discount instead of a free service?', a: 'Yes. A reward can be a free service, a percentage off, or anything else you choose, and you can offer more than one option.' },
         { q: 'Does it work if I have several chairs or staff members?', a: 'Yes. You can create staff accounts so each person can scan and stamp, while you keep the full picture.' },
         { q: 'Do clients need an account or app?', a: 'No app. They open the card in the browser through a QR code and can add it to their phone’s home screen.' },
-        { q: 'Is there a free plan for a small salon?', a: 'Yes: 1 location and up to 50 active clients per month are free. You can move to a paid plan when you grow.' },
+        { q: 'Is it free for a small salon?', a: 'Yes: it is free, with no setup fees.' },
       ],
     },
     it: {
@@ -155,7 +155,7 @@ export const sectors: Record<SectorId, Record<SeoLang, SectorCopy>> = {
         { q: 'Il premio può essere uno sconto invece di un servizio gratuito?', a: 'Sì. Il premio può essere un servizio gratuito, uno sconto percentuale o altro, e puoi offrire più di un’opzione.' },
         { q: 'Funziona se ho più postazioni o collaboratori?', a: 'Sì. Puoi creare account staff così che ognuno possa scansionare e timbrare, mentre tu hai il quadro completo.' },
         { q: 'I clienti devono creare un account o scaricare un’app?', a: 'Nessuna app. Aprono la carta nel browser tramite un QR code e possono aggiungerla alla schermata Home.' },
-        { q: 'C’è un piano gratuito per un piccolo salone?', a: 'Sì: 1 sede e fino a 50 clienti attivi al mese sono gratuiti. Passi a un piano a pagamento quando cresci.' },
+        { q: 'È gratuito per un piccolo salone?', a: 'Sì: è gratuito, senza costi di attivazione.' },
       ],
     },
     ro: {
@@ -181,7 +181,7 @@ export const sectors: Record<SectorId, Record<SeoLang, SectorCopy>> = {
         { q: 'Recompensa poate fi o reducere în loc de un serviciu gratuit?', a: 'Da. Recompensa poate fi un serviciu gratuit, o reducere procentuală sau altceva, și poți oferi mai multe opțiuni.' },
         { q: 'Funcționează dacă am mai multe scaune sau angajați?', a: 'Da. Poți crea conturi de staff, astfel încât fiecare să poată scana și ștampila, iar tu ai imaginea completă.' },
         { q: 'Clienții trebuie să-și facă cont sau să instaleze o aplicație?', a: 'Nu există aplicație. Deschid cardul în browser printr-un cod QR și îl pot adăuga pe ecranul principal.' },
-        { q: 'Există un plan gratuit pentru un salon mic?', a: 'Da: 1 locație și până la 50 de clienți activi pe lună sunt gratuite. Treci la un plan plătit când crești.' },
+        { q: 'Este gratuit pentru un salon mic?', a: 'Da: este gratuit, fără costuri de activare.' },
       ],
     },
   },
@@ -209,8 +209,8 @@ export const sectors: Record<SectorId, Record<SeoLang, SectorCopy>> = {
       faq: [
         { q: 'Does it work for a food truck that moves around?', a: 'Yes. All you need is a phone or tablet to scan the customer’s QR code, wherever you are parked.' },
         { q: 'How do customers join?', a: 'They scan a QR code or open the link, pick your business and the card is on their phone. No download is required.' },
-        { q: 'Can I run different rewards for different products?', a: 'Yes. Paid plans let you set several loyalty rules and manage products, so rewards can match your menu.' },
-        { q: 'Is it really free to start?', a: 'Yes. The free plan covers 1 location and up to 50 active customers per month, with no setup fees.' },
+        { q: 'Can I run different rewards for different products?', a: 'Yes. You can set several loyalty rules and manage products, so rewards can match your menu.' },
+        { q: 'Is it really free?', a: 'Yes, it is free, with no setup fees.' },
       ],
     },
     it: {
@@ -235,8 +235,8 @@ export const sectors: Record<SectorId, Record<SeoLang, SectorCopy>> = {
       faq: [
         { q: 'Funziona per un food truck che si sposta?', a: 'Sì. Serve solo un telefono o un tablet per scansionare il QR code del cliente, ovunque tu sia parcheggiato.' },
         { q: 'Come si iscrivono i clienti?', a: 'Scansionano un QR code o aprono il link, scelgono la tua attività e la carta è sul loro telefono. Nessun download.' },
-        { q: 'Posso avere premi diversi per prodotti diversi?', a: 'Sì. I piani a pagamento permettono più regole fedeltà e la gestione dei prodotti, così i premi seguono il tuo menù.' },
-        { q: 'È davvero gratuito per iniziare?', a: 'Sì. Il piano gratuito comprende 1 sede e fino a 50 clienti attivi al mese, senza costi di attivazione.' },
+        { q: 'Posso avere premi diversi per prodotti diversi?', a: 'Sì. Puoi avere più regole fedeltà e gestire i prodotti, così i premi seguono il tuo menù.' },
+        { q: 'È davvero gratuito?', a: 'Sì, è gratuito, senza costi di attivazione.' },
       ],
     },
     ro: {
@@ -261,8 +261,8 @@ export const sectors: Record<SectorId, Record<SeoLang, SectorCopy>> = {
       faq: [
         { q: 'Funcționează pentru un food truck care se mută?', a: 'Da. Ai nevoie doar de un telefon sau o tabletă pentru a scana codul QR al clientului, oriunde ai parcat.' },
         { q: 'Cum se alătură clienții?', a: 'Scanează un cod QR sau deschid linkul, aleg afacerea ta, iar cardul ajunge pe telefonul lor. Fără descărcări.' },
-        { q: 'Pot avea recompense diferite pentru produse diferite?', a: 'Da. Planurile plătite permit mai multe reguli de fidelitate și gestionarea produselor, astfel încât recompensele să urmeze meniul tău.' },
-        { q: 'Chiar este gratuit pentru început?', a: 'Da. Planul gratuit include 1 locație și până la 50 de clienți activi pe lună, fără costuri de activare.' },
+        { q: 'Pot avea recompense diferite pentru produse diferite?', a: 'Da. Poți avea mai multe reguli de fidelitate și poți gestiona produsele, astfel încât recompensele să urmeze meniul tău.' },
+        { q: 'Chiar este gratuit?', a: 'Da, este gratuit, fără costuri de activare.' },
       ],
     },
   },
@@ -280,7 +280,7 @@ export const sectors: Record<SectorId, Record<SeoLang, SectorCopy>> = {
       sub: 'A digital loyalty card for treatments and manicures. Clients collect a stamp at every visit and earn a reward you choose.',
       benefits: [
         { t: 'Turn one-off clients into regulars', d: 'Manicures and treatments are repeat services. A visible reward gives clients a reason to return to you instead of trying somewhere new.' },
-        { t: 'A premium experience, no plastic', d: 'The card looks good on the phone and fits the image of your studio, with your own logo on paid plans.' },
+        { t: 'A premium experience, no plastic', d: 'The card looks good on the phone and fits the image of your studio, with your own logo.' },
         { t: 'Remind clients with WhatsApp', d: 'With the WhatsApp notifications add-on you can send clients a message when a reward is ready or to bring them back.' },
       ],
       examples: [
@@ -288,10 +288,10 @@ export const sectors: Record<SectorId, Record<SeoLang, SectorCopy>> = {
         { name: 'Nail Atelier', kind: 'Nail studio', rule: '5 manicures → nail art free', done: 3, total: 5 },
       ],
       faq: [
-        { q: 'Can I put my own logo on the card?', a: 'Yes. White-label branding with your own logo is available on the Business plan and above.' },
+        { q: 'Can I put my own logo on the card?', a: 'Yes. You can use white-label branding with your own logo.' },
         { q: 'Can I notify clients when their reward is ready?', a: 'Yes, with the optional WhatsApp notifications add-on you can send automatic messages to your clients.' },
         { q: 'Do clients have to download anything?', a: 'No. The card opens in the phone’s browser from a QR code and can be saved on the home screen.' },
-        { q: 'Can I try it before paying?', a: 'Yes. The free plan includes 1 location and up to 50 active clients per month.' },
+        { q: 'Can I try it for free?', a: 'Yes, it is free to use.' },
       ],
     },
     it: {
@@ -306,7 +306,7 @@ export const sectors: Record<SectorId, Record<SeoLang, SectorCopy>> = {
       sub: 'Una carta fedeltà digitale per trattamenti e manicure. A ogni visita un timbro, e al traguardo il premio che scegli tu.',
       benefits: [
         { t: 'Da clienti occasionali a clienti fisse', d: 'Manicure e trattamenti sono servizi ricorrenti. Un premio ben visibile è un motivo per tornare da te invece di provare altrove.' },
-        { t: 'Un’esperienza curata, senza plastica', d: 'La carta è bella sul telefono e in linea con l’immagine del tuo studio, con il tuo logo nei piani a pagamento.' },
+        { t: 'Un’esperienza curata, senza plastica', d: 'La carta è bella sul telefono e in linea con l’immagine del tuo studio, con il tuo logo.' },
         { t: 'Ricorda i clienti con WhatsApp', d: 'Con l’opzione notifiche WhatsApp puoi inviare un messaggio quando il premio è pronto o per riportare le clienti da te.' },
       ],
       examples: [
@@ -314,10 +314,10 @@ export const sectors: Record<SectorId, Record<SeoLang, SectorCopy>> = {
         { name: 'Nail Atelier', kind: 'Nail studio', rule: '5 manicure → nail art in omaggio', done: 3, total: 5 },
       ],
       faq: [
-        { q: 'Posso mettere il mio logo sulla carta?', a: 'Sì. Il white-label con il tuo logo è disponibile dal piano Business in su.' },
+        { q: 'Posso mettere il mio logo sulla carta?', a: 'Sì. Puoi usare il white-label con il tuo logo.' },
         { q: 'Posso avvisare le clienti quando il premio è pronto?', a: 'Sì, con l’opzione notifiche WhatsApp puoi inviare messaggi automatici alle tue clienti.' },
         { q: 'Le clienti devono scaricare qualcosa?', a: 'No. La carta si apre nel browser del telefono da un QR code e può essere salvata nella schermata Home.' },
-        { q: 'Posso provarlo prima di pagare?', a: 'Sì. Il piano gratuito comprende 1 sede e fino a 50 clienti attivi al mese.' },
+        { q: 'Posso provarlo gratis?', a: 'Sì, è gratuito.' },
       ],
     },
     ro: {
@@ -332,7 +332,7 @@ export const sectors: Record<SectorId, Record<SeoLang, SectorCopy>> = {
       sub: 'Un card de fidelitate digital pentru tratamente și manichiură. La fiecare vizită o ștampilă, iar la final recompensa aleasă de tine.',
       benefits: [
         { t: 'Din clienți ocazionali în clienți fideli', d: 'Manichiura și tratamentele sunt servicii recurente. O recompensă vizibilă este un motiv să revină la tine, nu să încerce în altă parte.' },
-        { t: 'O experiență îngrijită, fără plastic', d: 'Cardul arată bine pe telefon și se potrivește imaginii studioului tău, cu logo-ul tău în planurile plătite.' },
+        { t: 'O experiență îngrijită, fără plastic', d: 'Cardul arată bine pe telefon și se potrivește imaginii studioului tău, cu logo-ul tău.' },
         { t: 'Reamintește clienților prin WhatsApp', d: 'Cu opțiunea de notificări WhatsApp poți trimite un mesaj când recompensa este gata sau pentru a readuce clienții.' },
       ],
       examples: [
@@ -340,10 +340,10 @@ export const sectors: Record<SectorId, Record<SeoLang, SectorCopy>> = {
         { name: 'Nail Atelier', kind: 'Studio de unghii', rule: '5 manichiuri → nail art gratis', done: 3, total: 5 },
       ],
       faq: [
-        { q: 'Pot pune propriul logo pe card?', a: 'Da. White-label cu logo-ul tău este disponibil începând cu planul Business.' },
+        { q: 'Pot pune propriul logo pe card?', a: 'Da. Poți folosi white-label cu logo-ul tău.' },
         { q: 'Pot anunța clienții când recompensa este gata?', a: 'Da, cu opțiunea de notificări WhatsApp poți trimite mesaje automate clienților tăi.' },
         { q: 'Clienții trebuie să descarce ceva?', a: 'Nu. Cardul se deschide în browserul telefonului dintr-un cod QR și poate fi salvat pe ecranul principal.' },
-        { q: 'Pot încerca înainte să plătesc?', a: 'Da. Planul gratuit include 1 locație și până la 50 de clienți activi pe lună.' },
+        { q: 'Pot încerca gratuit?', a: 'Da, este gratuit.' },
       ],
     },
   },
@@ -396,7 +396,7 @@ export const sectorUi: Record<SeoLang, {
     ready: 'Reward ready',
     faqSub: 'Common questions',
     ctaTitle: 'Ready to start?',
-    ctaSub: 'Create your loyalty program in two minutes. The free plan has no setup fees.',
+    ctaSub: 'Create your loyalty program in two minutes. It is free, with no setup fees.',
     ctaBtn: 'Become a partner for free',
     discover: 'Discover partners',
     othersTitle: 'LoyalCard for other businesses',
@@ -420,7 +420,7 @@ export const sectorUi: Record<SeoLang, {
     ready: 'Premio pronto',
     faqSub: 'Le domande più frequenti',
     ctaTitle: 'Pronto a iniziare?',
-    ctaSub: 'Crea il tuo programma fedeltà in due minuti. Il piano gratuito non ha costi di attivazione.',
+    ctaSub: 'Crea il tuo programma fedeltà in due minuti. È gratuito, senza costi di attivazione.',
     ctaBtn: 'Diventa partner gratis',
     discover: 'Scopri i partner',
     othersTitle: 'LoyalCard per altre attività',
@@ -444,7 +444,7 @@ export const sectorUi: Record<SeoLang, {
     ready: 'Recompensă gata',
     faqSub: 'Întrebări frecvente',
     ctaTitle: 'Ești gata să începi?',
-    ctaSub: 'Creează-ți programul de fidelitate în două minute. Planul gratuit nu are costuri de activare.',
+    ctaSub: 'Creează-ți programul de fidelitate în două minute. Este gratuit, fără costuri de activare.',
     ctaBtn: 'Devino partener gratuit',
     discover: 'Descoperă parteneri',
     othersTitle: 'LoyalCard pentru alte afaceri',

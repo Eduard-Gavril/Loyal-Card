@@ -107,7 +107,7 @@ export const translations = {
     faq: {
       title: 'Other Frequently Asked Questions',
       q1: 'Does it cost anything?',
-      a1: 'For customers, LoyalCard is completely free. Businesses can start with a generous free tier.',
+      a1: 'For customers, LoyalCard is completely free. It is free for businesses too.',
       q2: 'Do I need to download an app?',
       a2: 'No! LoyalCard works directly from your browser. No app to install, no storage space used.',
       q3: 'How do I get my loyalty card?',
@@ -833,7 +833,7 @@ export const translations = {
     faq: {
       title: 'Alte Întrebări Frecvente',
       q1: 'Costă ceva?',
-      a1: 'Pentru clienți, LoyalCard este complet gratuit. Afacerile pot începe cu un plan generos gratuit.',
+      a1: 'Pentru clienți, LoyalCard este complet gratuit. Și pentru afaceri este gratuit.',
       q2: 'Trebuie să descarc o aplicație?',
       a2: 'Nu! LoyalCard funcționează direct din browser. Fără aplicație de instalat, fără spațiu ocupat.',
       q3: 'Cum îmi obțin cardul de fidelitate?',
@@ -1558,7 +1558,7 @@ export const translations = {
     faq: {
       title: 'Altre Domande Frequenti',
       q1: 'Costa qualcosa?',
-      a1: 'Per i clienti, LoyalCard è completamente gratuito. Le attività possono iniziare con un piano gratuito generoso.',
+      a1: 'Per i clienti, LoyalCard è completamente gratuito. È gratuito anche per le attività.',
       q2: 'Devo scaricare un\'app?',
       a2: 'No! LoyalCard funziona direttamente dal browser. Nessuna app da installare, nessuno spazio occupato.',
       q3: 'Come ottengo la mia carta fedeltà?',

@@ -2,7 +2,7 @@ import React from 'react'
 import { useRouter } from 'expo-router'
 import { useAdminStore, useClientStore } from '@/store'
 import { getTranslation } from '@/lib/i18n'
-import { PLAN_NAMES, usePlanUsage } from '@/lib/plan'
+import { PLAN_NAMES, PRICING_VISIBLE, usePlanUsage } from '@/lib/plan'
 import { ListGroup, ListRow } from '@/ui/List'
 
 /** Who is signed in and with what rights: email, account type (owner / staff / super admin) and, for the shop, the plan. */
@@ -18,7 +18,7 @@ export default function AccountInfo({ showPlan = true }: { showPlan?: boolean })
   return (
     <ListGroup header={a.accountTitle}>
       <ListRow icon="person-circle-outline" title={user?.email ?? ''} subtitle={`${a.accountTypeLabel}: ${roleLabel}`} />
-      {showPlan && usage ? (
+      {PRICING_VISIBLE && showPlan && usage ? (
         <ListRow
           icon="ribbon-outline"
           title={a.planLabel}

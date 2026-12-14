@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuthStore, useClientStore } from '@/store'
 import { usePlanUsage, PLAN_NAMES } from '@/lib/plan'
+import { PRICING_VISIBLE } from '@/lib/features'
 import { supabase } from '@/lib/supabase'
 import StaticBackground from '@/components/admin/AdminBackdrop'
 import LanguageSelector from '@/components/LanguageSelector'
@@ -267,7 +268,7 @@ export default function AdminDashboard() {
               <p className="text-xs sm:text-sm text-gray-200 mt-1 flex items-center gap-2">
                 <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
                 <span className="truncate max-w-[200px] sm:max-w-none">{user?.email}</span>
-                {plan && (
+                {PRICING_VISIBLE && plan && (
                   <button
                     onClick={() => navigate('/admin/settings')}
                     title={language === 'ro' ? 'Vezi planul și limitele' : language === 'it' ? 'Vedi piano e limiti' : 'View plan and limits'}
@@ -351,7 +352,7 @@ export default function AdminDashboard() {
             </button>
             <button
               onClick={canExport ? downloadClientsExcel : () => navigate('/contact')}
-              title={canExport ? undefined : (language === 'ro' ? 'Export Excel este inclus începând cu planul Business' : language === 'it' ? "L'export Excel è incluso dal piano Business" : 'Excel export is included from the Business plan')}
+              title={canExport ? undefined : !PRICING_VISIBLE ? (language === 'ro' ? 'Exportul Excel nu este activ pentru afacerea ta' : language === 'it' ? "L'export Excel non è attivo per la tua attività" : 'Excel export is not enabled for your business') : (language === 'ro' ? 'Export Excel este inclus începând cu planul Business' : language === 'it' ? "L'export Excel è incluso dal piano Business" : 'Excel export is included from the Business plan')}
               className={`group bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 border-2 border-green-400/40 py-6 sm:py-8 rounded-xl transition-all duration-300 shadow-lg shadow-green-500/30 hover:shadow-xl hover:shadow-green-600/40 hover:scale-105 active:scale-95${canExport ? '' : ' opacity-60'}`}
             >
               <span className="flex items-center justify-center gap-2 sm:gap-3 text-base sm:text-lg font-semibold text-white">

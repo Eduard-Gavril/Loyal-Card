@@ -1,3 +1,5 @@
+import { PRICING_VISIBLE } from './features'
+
 // Single source of truth for per-page SEO data. Used by the pages at runtime and by scripts/prerender.mjs at build time.
 export type SeoLang = 'en' | 'it' | 'ro'
 
@@ -44,10 +46,12 @@ export const STATIC_PAGES: Record<string, { title: string; description: string }
     title: 'Cookie Policy | LoyalCard',
     description: 'Which cookies and browser storage LoyalCard uses, and how you can control them.',
   },
-  '/refund': {
+  ...(PRICING_VISIBLE
+    ? { '/refund': {
     title: 'Refund Policy | LoyalCard',
     description: 'How refunds and cancellations work for LoyalCard paid plans.',
-  },
+    } }
+    : {}),
   '/acceptable-use': {
     title: 'Acceptable Use Policy | LoyalCard',
     description: 'What is and is not allowed when using the LoyalCard platform.',

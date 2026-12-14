@@ -1,3 +1,4 @@
+import { PRICING_VISIBLE } from '@/lib/features'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useCopy, useL, useLang, useT, useUi } from './shared'
@@ -267,7 +268,7 @@ export default function Landing() {
             <a href="/privacy">{T.footerNav.privacy}</a>
             <a href="/terms">{T.footerNav.terms}</a>
             <a href="/cookie-policy">{T.footerNav.cookies}</a>
-            <a href="/refund">{T.footerNav.refund}</a>
+            {PRICING_VISIBLE && <a href="/refund">{T.footerNav.refund}</a>}
             <a href="/acceptable-use">{T.footerNav.acceptableUse}</a>
             <a href="/contact">{T.footerNav.contactUs}</a>
           </nav>

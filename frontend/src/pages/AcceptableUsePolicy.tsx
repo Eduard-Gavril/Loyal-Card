@@ -1,3 +1,4 @@
+import { PRICING_VISIBLE } from '@/lib/features'
 import LegalBackdrop from '@/components/legal/LegalBackdrop'
 import { useNavigate } from 'react-router-dom'
 
@@ -69,7 +70,7 @@ export default function AcceptableUsePolicy() {
               <li>Use the Services in a manner inconsistent with any applicable laws or regulations.</li>
               <li>Sell or otherwise transfer your profile.</li>
               <li>Share account credentials with unauthorized third parties.</li>
-              <li>Create multiple accounts to abuse free trials or promotional offers.</li>
+              <li>{PRICING_VISIBLE ? 'Create multiple accounts to abuse free trials or promotional offers.' : 'Create multiple accounts to get around restrictions.'}</li>
               <li>Use automated systems, bots, or scripts to interact with the Services.</li>
               <li>Generate or submit fake customer data or fraudulent transactions.</li>
               <li>Engage in any activity that disrupts or degrades platform performance.</li>
@@ -80,8 +81,8 @@ export default function AcceptableUsePolicy() {
               <li>Manipulate loyalty points, stamps, or rewards through unauthorized means.</li>
             </ul>
 
-            <h2 id="section3">SUBSCRIPTIONS</h2>
-            <p>If you subscribe to our Services, you understand, acknowledge, and agree that you may not, except if expressly permitted:</p>
+            <h2 id="section3">{PRICING_VISIBLE ? 'SUBSCRIPTIONS' : 'PLATFORM RULES'}</h2>
+            <p>{PRICING_VISIBLE ? 'If you subscribe to' : 'If you use'} our Services, you understand, acknowledge, and agree that you may not, except if expressly permitted:</p>
             <ul>
               <li>Engage in any use, including modification, copying, redistribution, publication, display, performance, or retransmission, of any portions of any Services, other than as expressly permitted by this Policy, without the prior written consent of LoyalCard, which consent LoyalCard may grant or refuse in its sole and absolute discretion.</li>
               <li>Reconstruct or attempt to discover any source code or algorithms of the Services, or any portion thereof, by any means whatsoever.</li>
@@ -90,7 +91,7 @@ export default function AcceptableUsePolicy() {
               <li>Damage, reveal, or alter any user's data, or any other hardware, software, or information relating to another person or entity.</li>
               <li>Send spam or unsolicited messages to end-user customers.</li>
               <li>Create fake scans or manipulate loyalty points/stamps.</li>
-              <li>Use multiple accounts to avoid subscription payments.</li>
+              <li>{PRICING_VISIBLE ? 'Use multiple accounts to avoid subscription payments.' : 'Use multiple accounts to get around usage limits.'}</li>
               <li>Upload illegal, offensive, or inappropriate business content.</li>
               <li>Resell or redistribute access to the platform.</li>
               <li>Scrape or harvest data from other merchants or customers.</li>

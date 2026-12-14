@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useL } from './shared'
 import { IosIcon, Squircle } from './ios'
-import { SIGNUP_OPEN } from '@/lib/features'
+import { PRICING_VISIBLE, SIGNUP_OPEN } from '@/lib/features'
 
 /** Plans, billing toggle and WhatsApp add-on. Shared by the landing and the sector pages. */
 export default function Pricing() {
@@ -66,6 +66,8 @@ export default function Pricing() {
       cta: L('Contattaci', 'Contact Us', 'Contactează-ne'),
     },
   ]
+
+  if (!PRICING_VISIBLE) return null
 
   return (
     <>

@@ -5,7 +5,7 @@ import { sectorForPath, sectors } from '@/lib/sectors'
 import { useClientStore } from '@/store'
 import { useCopy, useL } from './shared'
 import { IosIcon, Squircle, type IconName } from './ios'
-import { SIGNUP_OPEN } from '@/lib/features'
+import { PRICING_VISIBLE, SIGNUP_OPEN } from '@/lib/features'
 
 const LANGS = [
   ['it', 'IT'],
@@ -65,6 +65,8 @@ export default function GlassNav({ links: custom, home = '#top' }: { links?: Nav
     { href: '#contact', label: L('Contattaci', 'Contact Us', 'Contactează-ne'), icon: 'mail', color: 'linear-gradient(160deg,#f6c25a,#d99320)' },
   ]
 
+  const visibleLinks = PRICING_VISIBLE ? links : links.filter((l) => l.href !== '#pricing')
+
   const close = () => setOpen(false)
   const goTo = (path: string) => {
     close()
@@ -80,7 +82,7 @@ export default function GlassNav({ links: custom, home = '#top' }: { links?: Nav
         </a>
 
         <nav className="gn-links" aria-label="Main">
-          {links.map((l) => (
+          {visibleLinks.map((l) => (
             <a key={l.href} href={l.href}>{l.label}</a>
           ))}
           {SIGNUP_OPEN && <a href="/register" className="gn-signup" onClick={(e) => { e.preventDefault(); goTo('/register') }}>{L('Crea la tua attività', 'Create your business', 'Creează-ți afacerea')}</a>}
@@ -113,7 +115,7 @@ export default function GlassNav({ links: custom, home = '#top' }: { links?: Nav
             </button>
 
             <ul className="gn-list">
-              {links.map((l) => (
+              {visibleLinks.map((l) => (
                 <li key={l.href}>
                   <a href={l.href} onClick={close}>
                     <Squircle color={l.color} size={34}><IosIcon name={l.icon} /></Squircle>

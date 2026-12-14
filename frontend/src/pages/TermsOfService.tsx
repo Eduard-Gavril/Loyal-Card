@@ -1,3 +1,4 @@
+import { PRICING_VISIBLE } from '@/lib/features'
 import LegalBackdrop from '@/components/legal/LegalBackdrop'
 import { useNavigate } from 'react-router-dom'
 
@@ -27,7 +28,7 @@ export default function TermsOfService() {
         <div className="bg-white rounded-xl shadow-sm p-6 sm:p-8">
           <div className="prose prose-blue max-w-none text-gray-900">
             <p className="text-sm text-gray-500 mb-6">
-              <strong>Last updated:</strong> April 26, 2026
+              <strong>Last updated:</strong> {PRICING_VISIBLE ? 'April 26, 2026' : 'December 14, 2026'}
             </p>
 
             <h2 className="text-2xl font-bold mt-8 mb-4">AGREEMENT TO OUR LEGAL TERMS</h2>
@@ -82,8 +83,8 @@ export default function TermsOfService() {
               <li><a href="#section2" className="text-primary-600 hover:text-primary-700">INTELLECTUAL PROPERTY RIGHTS</a></li>
               <li><a href="#section3" className="text-primary-600 hover:text-primary-700">USER REPRESENTATIONS</a></li>
               <li><a href="#section4" className="text-primary-600 hover:text-primary-700">USER REGISTRATION</a></li>
-              <li><a href="#section5" className="text-primary-600 hover:text-primary-700">PURCHASES AND PAYMENT</a></li>
-              <li><a href="#section6" className="text-primary-600 hover:text-primary-700">SUBSCRIPTIONS</a></li>
+              <li><a href="#section5" className="text-primary-600 hover:text-primary-700">{PRICING_VISIBLE ? 'PURCHASES AND PAYMENT' : 'FREE SERVICE'}</a></li>
+              <li><a href="#section6" className="text-primary-600 hover:text-primary-700">{PRICING_VISIBLE ? 'SUBSCRIPTIONS' : 'FEATURES AND USAGE LIMITS'}</a></li>
               <li><a href="#section7" className="text-primary-600 hover:text-primary-700">PROHIBITED ACTIVITIES</a></li>
               <li><a href="#section8" className="text-primary-600 hover:text-primary-700">USER GENERATED CONTRIBUTIONS</a></li>
               <li><a href="#section9" className="text-primary-600 hover:text-primary-700">CONTRIBUTION LICENCE</a></li>
@@ -237,6 +238,24 @@ export default function TermsOfService() {
               objectionable.
             </p>
 
+            {!PRICING_VISIBLE && (
+              <>
+                <h2 id="section5" className="text-2xl font-bold mt-8 mb-4">5. FREE SERVICE</h2>
+
+                <p>The Services are currently provided free of charge.</p>
+
+                <h2 id="section6" className="text-2xl font-bold mt-8 mb-4">6. FEATURES AND USAGE LIMITS</h2>
+
+                <p>
+                  Technical usage limits may apply to the Services, for example on locations, customers, staff accounts or
+                  loyalty rules. We may add, change or remove features and limits, with reasonable notice where the change is
+                  significant. You can stop using the Services and delete your account at any time.
+                </p>
+              </>
+            )}
+
+            {PRICING_VISIBLE && (
+              <>
             <h2 id="section5" className="text-2xl font-bold mt-8 mb-4">5. PURCHASES AND PAYMENT</h2>
 
             <p>We accept the following forms of payment:</p>
@@ -296,6 +315,8 @@ export default function TermsOfService() {
               We may, from time to time, make changes to the subscription fee and will communicate any price changes to you in 
               accordance with applicable law.
             </p>
+              </>
+            )}
 
             <h2 id="section7" className="text-2xl font-bold mt-8 mb-4">7. PROHIBITED ACTIVITIES</h2>
 
@@ -368,7 +389,7 @@ export default function TermsOfService() {
                 any automated system, including without limitation, any spider, robot, cheat utility, scraper, or offline reader 
                 that accesses the Services, or use or launch any unauthorised script or other software.
               </li>
-              <li>Use a buying agent or purchasing agent to make purchases on the Services.</li>
+              {PRICING_VISIBLE && <li>Use a buying agent or purchasing agent to make purchases on the Services.</li>}
               <li>
                 Make any unauthorised use of the Services, including collecting usernames and/or email addresses of users by 
                 electronic or other means for the purpose of sending unsolicited email, or creating user accounts by automated means 
@@ -523,7 +544,7 @@ export default function TermsOfService() {
             <p>
               We reserve the right to change, modify, or remove the contents of the Services at any time or for any reason at our 
               sole discretion without notice. However, we have no obligation to update any information on our Services. We will not 
-              be liable to you or any third party for any modification, price change, suspension, or discontinuance of the Services.
+              be liable to you or any third party for any modification, {PRICING_VISIBLE && 'price change, '}suspension, or discontinuance of the Services.
             </p>
 
             <p>
@@ -601,7 +622,7 @@ export default function TermsOfService() {
 
             <p>
               There may be information on the Services that contains typographical errors, inaccuracies, or omissions, including 
-              descriptions, pricing, availability, and various other information. We reserve the right to correct any errors, 
+              descriptions, {PRICING_VISIBLE && 'pricing, '}availability, and various other information. We reserve the right to correct any errors, 
               inaccuracies, or omissions and to change or update the information on the Services at any time, without prior notice.
             </p>
 
@@ -634,8 +655,10 @@ export default function TermsOfService() {
               CONSEQUENTIAL, EXEMPLARY, INCIDENTAL, SPECIAL, OR PUNITIVE DAMAGES, INCLUDING LOST PROFIT, LOST REVENUE, LOSS OF DATA, 
               OR OTHER DAMAGES ARISING FROM YOUR USE OF THE SERVICES, EVEN IF WE HAVE BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. 
               NOTWITHSTANDING ANYTHING TO THE CONTRARY CONTAINED HEREIN, OUR LIABILITY TO YOU FOR ANY CAUSE WHATSOEVER AND REGARDLESS 
-              OF THE FORM OF THE ACTION, WILL AT ALL TIMES BE LIMITED TO THE LESSER OF THE AMOUNT PAID, IF ANY, BY YOU TO US DURING 
-              THE TWELVE (12) MONTH PERIOD PRIOR TO ANY CAUSE OF ACTION ARISING OR €500. CERTAIN US STATE LAWS AND INTERNATIONAL LAWS 
+              OF THE FORM OF THE ACTION, WILL AT ALL TIMES BE LIMITED TO{' '}
+              {PRICING_VISIBLE
+                ? 'THE LESSER OF THE AMOUNT PAID, IF ANY, BY YOU TO US DURING THE TWELVE (12) MONTH PERIOD PRIOR TO ANY CAUSE OF ACTION ARISING OR €500.'
+                : '€500.'} CERTAIN US STATE LAWS AND INTERNATIONAL LAWS 
               DO NOT ALLOW LIMITATIONS ON IMPLIED WARRANTIES OR THE EXCLUSION OR LIMITATION OF CERTAIN DAMAGES. IF THESE LAWS APPLY TO 
               YOU, SOME OR ALL OF THE ABOVE DISCLAIMERS OR LIMITATIONS MAY NOT APPLY TO YOU, AND YOU MAY HAVE ADDITIONAL RIGHTS.
             </p>
@@ -674,8 +697,7 @@ export default function TermsOfService() {
               in writing. <strong>YOU HEREBY AGREE TO THE USE OF ELECTRONIC SIGNATURES, CONTRACTS, ORDERS, AND OTHER RECORDS, AND TO 
               ELECTRONIC DELIVERY OF NOTICES, POLICIES, AND RECORDS OF TRANSACTIONS INITIATED OR COMPLETED BY US OR VIA THE SERVICES.</strong> 
               You hereby waive any rights or requirements under any statutes, regulations, rules, ordinances, or other laws in any 
-              jurisdiction which require an original signature or delivery or retention of non-electronic records, or to payments or the 
-              granting of credits by any means other than electronic means.
+              jurisdiction which require an original signature or delivery or retention of non-electronic records{PRICING_VISIBLE && ', or to payments or the granting of credits by any means other than electronic means'}.
             </p>
 
             <h2 id="section22" className="text-2xl font-bold mt-8 mb-4">22. MISCELLANEOUS</h2>

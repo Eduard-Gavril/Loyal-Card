@@ -12,7 +12,7 @@ const TXT: Record<Lang, Record<string, string>> = {
   it: {
     back: 'Home',
     title: 'Crea la tua attività',
-    subtitle: 'Gratis con il piano Starter. Ogni richiesta viene controllata prima di andare online.',
+    subtitle: 'Gratis. Ogni richiesta viene controllata prima di andare online.',
     closed: 'La registrazione delle attività non è ancora aperta.',
     name: "Nome dell'attività",
     slug: 'Indirizzo (slug)',
@@ -38,7 +38,7 @@ const TXT: Record<Lang, Record<string, string>> = {
   ro: {
     back: 'Acasă',
     title: 'Creează-ți afacerea',
-    subtitle: 'Gratuit cu planul Starter. Fiecare cerere este verificată înainte de a fi publicată.',
+    subtitle: 'Gratuit. Fiecare cerere este verificată înainte de a fi publicată.',
     closed: 'Înregistrarea afacerilor nu este încă deschisă.',
     name: 'Numele afacerii',
     slug: 'Adresă (slug)',
@@ -64,7 +64,7 @@ const TXT: Record<Lang, Record<string, string>> = {
   en: {
     back: 'Home',
     title: 'Create your business',
-    subtitle: 'Free with the Starter plan. Every request is reviewed before it goes live.',
+    subtitle: 'Free. Every request is reviewed before it goes live.',
     closed: 'Business signup is not open yet.',
     name: 'Business name',
     slug: 'Address (slug)',

@@ -1,3 +1,5 @@
+import { PRICING_VISIBLE } from '@/lib/features'
+import { useClientStore } from '@/store'
 import { useCallback, useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
 
@@ -71,8 +73,16 @@ export function isPlanError(err: unknown): boolean {
   return /PLAN_(LIMIT|FEATURE|PROTECTED)/.test(msg)
 }
 
+// While everything is free, a limit is shown without plan names or upgrade wording.
+const LIMIT_REACHED: Record<string, string> = {
+  it: 'Hai raggiunto il limite previsto per la tua attività. Contattaci per aumentarlo.',
+  ro: 'Ai atins limita stabilită pentru afacerea ta. Contactează-ne pentru a o mări.',
+  en: 'You reached the limit set for your business. Contact us to raise it.',
+}
+
 /** "PLAN_LIMIT: your Starter plan allows 1 ..." -> "Your Starter plan allows 1 ..." */
 export function planErrorText(err: unknown): string {
+  if (!PRICING_VISIBLE) return LIMIT_REACHED[useClientStore.getState().language] ?? LIMIT_REACHED.en
   const msg = typeof err === 'string' ? err : (err as { message?: string } | null)?.message ?? ''
   const text = msg.replace(/^.*?PLAN_(LIMIT|FEATURE|PROTECTED):\s*/, '')
   return text.charAt(0).toUpperCase() + text.slice(1)

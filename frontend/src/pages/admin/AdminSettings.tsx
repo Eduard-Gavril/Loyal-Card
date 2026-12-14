@@ -4,6 +4,7 @@ import { useAuthStore, useClientStore } from '@/store'
 import { api, supabase } from '@/lib/supabase'
 import StaticBackground from '@/components/admin/AdminBackdrop'
 import PlanCard from '@/components/admin/PlanCard'
+import { PRICING_VISIBLE } from '@/lib/features'
 import { usePlanUsage, isPlanError, planErrorText } from '@/lib/plan'
 import { Settings, Users, QrCode, Trash2, AlertTriangle, Building2, MapPin, CreditCard } from 'lucide-react'
 
@@ -45,7 +46,7 @@ export default function AdminSettings() {
   type TabId = 'profile' | 'location' | 'plan' | 'team' | 'danger'
   const requestedTab = searchParams.get('tab') as TabId | null
   const tab: TabId =
-    requestedTab && ['profile', 'location', 'plan'].includes(requestedTab)
+    requestedTab && ['profile', 'location', ...(PRICING_VISIBLE ? ['plan'] : [])].includes(requestedTab)
       ? requestedTab
       : isOwner && requestedTab && ['team', 'danger'].includes(requestedTab)
       ? requestedTab
@@ -380,7 +381,9 @@ export default function AdminSettings() {
   const tabs: { id: TabId; label: string; icon: JSX.Element; danger?: boolean }[] = [
     { id: 'profile', label: L('Profilo', 'Profil', 'Profile'), icon: <Building2 className="w-4 h-4" /> },
     { id: 'location', label: L('Posizione', 'Locație', 'Location'), icon: <MapPin className="w-4 h-4" /> },
-    { id: 'plan', label: L('Piano', 'Plan', 'Plan'), icon: <CreditCard className="w-4 h-4" /> },
+    ...(PRICING_VISIBLE
+      ? [{ id: 'plan' as TabId, label: L('Piano', 'Plan', 'Plan'), icon: <CreditCard className="w-4 h-4" /> }]
+      : []),
     ...(isOwner
       ? [
           { id: 'team' as TabId, label: L('Staff', 'Personal', 'Staff'), icon: <Users className="w-4 h-4" /> },
@@ -491,7 +494,7 @@ export default function AdminSettings() {
                     />
                     {!canLogo && (
                       <p className="mt-2 text-sm text-amber-200">
-                        {language === 'ro' ? 'Logo-ul propriu (white-label) este inclus începând cu planul Business.' : language === 'it' ? 'Il logo personalizzato (white-label) è incluso dal piano Business.' : 'Your own logo (white-label) is included from the Business plan.'}
+                        {!PRICING_VISIBLE ? L('Il logo personalizzato non è attivo per la tua attività.', 'Logo-ul propriu nu este activ pentru afacerea ta.', 'Your own logo is not enabled for your business.') : language === 'ro' ? 'Logo-ul propriu (white-label) este inclus începând cu planul Business.' : language === 'it' ? 'Il logo personalizzato (white-label) è incluso dal piano Business.' : 'Your own logo (white-label) is included from the Business plan.'}
                       </p>
                     )}
                     {settings.logo_url && (
